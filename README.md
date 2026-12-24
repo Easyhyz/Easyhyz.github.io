@@ -1,6 +1,6 @@
-# 黄益智 · 个人网站
+# 黄益智 · Easy
 
-零依赖的纯静态个人网站：项目、关于、文章。绯红与墨色主题，全部手写 HTML / CSS / JS，无构建步骤。
+零依赖的纯静态个人网站：项目、关于、文章。红黑动漫风，全部手写 HTML / CSS / JS，无构建步骤。
 
 线上地址：<https://easyhyz.github.io/>
 
@@ -23,16 +23,13 @@ Easyhyz.github.io/
 ├── about.html            # 关于我（技能条 + 时间线）
 ├── blog.html             # 文章列表
 ├── 404.html              # 404 页面
-├── favicon.svg
+├── favicon.svg           # 站点图标：红底白 ∞
 ├── assets/
 │   ├── css/style.css     # 全部样式（配色变量在文件顶部）
 │   ├── js/main.js        # 导航、滚动动画、技能条、项目筛选
 │   └── img/
 │       ├── avatar.jpg    # 头像（正方形照片，首页与关于页共用）
-│       ├── plum.svg      # 梅枝（首页/装饰）
-│       ├── butterfly-light.svg  # 蝴蝶（首页飘动装饰）
 │       ├── chibi.svg     # Q 版小人（联系区右下角装饰）
-│       ├── seal.svg      # 方形印章图标
 │       └── covers/       # 各项目的 SVG 封面
 ├── posts/
 │   └── first-site.html   # 文章模板（照抄它写新文章）
@@ -66,7 +63,7 @@ Easyhyz.github.io/
 </article>
 ```
 
-封面配色可选 `--red` / `--gold` / `--ink` / `--rose`（不写则默认红）。
+封面配色可选 `--red` / `--crimson` / `--black` / `--ember`（不写则默认黑）。
 
 ## 添加一篇文章
 
@@ -82,7 +79,7 @@ Easyhyz.github.io/
     <h3 class="post-card__title">文章标题</h3>
     <p class="post-card__excerpt">一句话摘要。</p>
     <div class="post-card__meta">
-      <span class="tag tag--gold">标签</span>
+      <span class="tag tag--line">标签</span>
     </div>
   </div>
 </a>
@@ -105,32 +102,29 @@ python tools/validate.py   # 检查标签闭合、链接、图片 alt
 
 ```css
 :root {
-  --ink: #1b1310;      /* 墨黑：文字、边框、深色底 */
-  --paper: #f5ecdc;    /* 纸色：页面底色 */
-  --paper-2: #fbf5e9;  /* 卡片底色 */
-  --red: #a32a20;      /* 绯红：主强调色 */
-  --red-2: #7d1f19;    /* 深绯：跑马灯、次强调 */
-  --gold: #c9a227;     /* 金：点缀、标题线、按钮 */
-  --rose: #dfa3a0;     /* 梅粉：标签 */
-  --muted: #6f5c4d;    /* 次要文字 */
+  --ink: #0c0c11;      /* 墨黑：文字、边框、深色底 */
+  --paper: #f3f3f7;    /* 底色 */
+  --paper-2: #ffffff;  /* 卡片底色 */
+  --red: #e01e30;      /* 正红：主强调色 */
+  --red-2: #a5111c;    /* 深红：次强调 */
+  --red-soft: #ffe3e5; /* 浅红：标签底 */
+  --muted: #5b5b69;    /* 次要文字 */
 }
 ```
 
-改这 8 个变量，全站配色一起变。边框粗细和投影在下面的 `--border`、`--shadow`。
+改这 7 个变量，全站配色一起变。边框粗细和投影在下面的 `--border`、`--shadow`。
 
 ## 修改符号与装饰
 
 | 元素 | 位置 | 改法 |
 |---|---|---|
-| 站点 logo 的「黄」字 | 各 HTML 的 `<span class="logo-mark">` | 改文字，或换成 `<img>` |
+| 左上角 logo 的 ∞ | 各 HTML 的 `<span class="logo-mark">` | 改文字/符号，或换成 `<img>` |
 | 章节编号「壹 / 贰」 | `index.html` 的 `.badge-num` | 改文字 |
-| 首页梅枝 | `index.html` 的 `.hero-plum` | 换 `assets/img/plum.svg` 或删掉该 `<img>` |
-| 蝴蝶 | `.butterfly` 的 `<img>` | 换图或删除；尺寸在 CSS `.butterfly` |
 | 联系区 Q 版小人 | `.contact-chibi` | 换 `assets/img/chibi.svg` 或删掉该 `<img>` |
-| 站点图标 | `favicon.svg` | 现在是红色方印 + 无穷符号 |
+| 站点图标 | `favicon.svg` | 红底白 ∞，可直接编辑 SVG |
 | 跑马灯文字 | `.marquee-track` | 改 `<span>` 里的词 |
-| 印章式贴纸 | `.sticker` | 改文字；颜色在 CSS `.sticker` |
-| 标题下划线 | CSS `.section-title::after` | 改渐变色或高度 |
+| 斜切贴纸 | `.sticker` | 改文字；位置在 CSS `.sticker` |
+| 标题底线 | CSS `.section-title::after` | 改颜色或高度 |
 
 ## 部署
 

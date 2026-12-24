@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#a32a20"/>
-  <rect x="5" y="5" width="54" height="54" rx="10" fill="none" stroke="#f3e9d7" stroke-width="2.5"/>
-  <!-- 无穷符号：两环 + 交叠 -->
+  <rect width="64" height="64" rx="10" fill="#0c0c11"/>
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="#e01e30" stroke="#0c0c11" stroke-width="4"/>
+  <!-- 无穷符号 -->
   <path d="M32 32 C 27 22 18 20 14 26 C 10 32 14 42 22 42 C 29 42 32 32 32 32
            C 32 32 35 22 42 22 C 50 22 54 32 50 38 C 46 44 37 42 32 32"
-        fill="none" stroke="#f3e9d7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
