@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="绯红与墨色的个人网站插画">
+  <defs>
+    <pattern id="hd5" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#f3e9d7" opacity=".10"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#a32a20"/>
+  <rect width="640" height="360" fill="url(#hd5)"/>
+  <!-- 浏览器窗口 -->
+  <rect x="80" y="52" width="480" height="260" rx="14" fill="#f3e9d7" stroke="#1b1310" stroke-width="7"/>
+  <rect x="80" y="52" width="480" height="46" rx="14" fill="#1b1310"/>
+  <g fill="#c9a227"><circle cx="108" cy="75" r="7"/></g>
+  <g fill="#a32a20"><circle cx="132" cy="75" r="7"/></g>
+  <g fill="#f3e9d7"><circle cx="156" cy="75" r="7"/></g>
+  <rect x="220" y="64" width="200" height="22" rx="11" fill="#3d2a22"/>
+  <!-- 页面内容 -->
+  <circle cx="170" cy="170" r="38" fill="#1b1310"/>
+  <circle cx="170" cy="170" r="30" fill="#a32a20"/>
+  <rect x="236" y="140" width="180" height="16" rx="8" fill="#1b1310"/>
+  <rect x="236" y="168" width="130" height="10" rx="5" fill="#6f5c4d"/>
+  <rect x="236" y="188" width="150" height="10" rx="5" fill="#6f5c4d"/>
+  <rect x="116" y="238" width="120" height="34" rx="8" fill="#c9a227" stroke="#1b1310" stroke-width="4"/>
+  <rect x="252" y="238" width="120" height="34" rx="8" fill="#a32a20" stroke="#1b1310" stroke-width="4"/>
+  <!-- 蝴蝶 -->
+  <g transform="translate(560 64) rotate(14)" fill="#f3e9d7">
+    <path d="M0 0 C -12 -18 -30 -18 -30 -3 C -30 9 -12 11 0 0 Z"/>
+    <path d="M0 0 C 12 -18 30 -18 30 -3 C 30 9 12 11 0 0 Z"/>
+    <path d="M0 2 C -8 10 -17 17 -15 5 Z"/>
+    <path d="M0 2 C 8 10 17 17 15 5 Z"/>
+  </g>
+</svg>

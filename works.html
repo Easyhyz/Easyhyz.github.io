@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>作品集 — 黄益智</title>
-  <meta name="description" content="黄益智的作品集：知识图谱、界面设计、小游戏与工具项目。" />
-  <meta property="og:title" content="作品集 — 黄益智" />
+  <title>项目 — 黄益智</title>
+  <meta name="description" content="黄益智的项目：知识图谱、培养方案分析、教材精读与这个网站本身。" />
+  <meta property="og:title" content="项目 — 黄益智" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -17,28 +17,28 @@
   <header class="site-header">
     <nav class="nav" aria-label="主导航">
       <a class="logo" href="index.html">
-        <span class="logo-mark" aria-hidden="true">墨</span>
-        黄益智<span style="color:var(--red);">.dev</span>
+        <span class="logo-mark" aria-hidden="true">黄</span>
+        黄益智<span class="dot-red">.dev</span>
       </a>
       <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
       <ul class="nav-links">
         <li><a href="index.html">首页</a></li>
-        <li><a href="works.html" class="active">作品集</a></li>
-        <li><a href="about.html">关于 / 简历</a></li>
-        <li><a href="blog.html">博客</a></li>
+        <li><a href="works.html" class="active">项目</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="blog.html">文章</a></li>
       </ul>
-      <a class="nav-cta" href="index.html#contact">来打招呼！</a>
+      <a class="nav-cta" href="index.html#contact">来打个招呼</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="post-hero">
       <div class="container">
-        <h1>作品集 · 全部连载</h1>
+        <h1>项目</h1>
         <div class="meta">
-          <span>共 6 格档案</span>
+          <span>做过的、在做的</span>
           <span class="dot">·</span>
-          <span>持续更新中</span>
+          <span>持续更新</span>
         </div>
       </div>
     </section>
@@ -46,122 +46,127 @@
     <section class="section">
       <div class="container">
         <!-- 筛选 -->
-        <div class="filter-bar" role="group" aria-label="按分类筛选作品">
+        <div class="filter-bar" role="group" aria-label="按分类筛选项目">
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" type="button" data-filter="kg" aria-pressed="false">知识图谱</button>
           <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
-          <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">设计</button>
-          <button class="filter-btn" type="button" data-filter="game" aria-pressed="false">游戏</button>
-          <button class="filter-btn" type="button" data-filter="tool" aria-pressed="false">工具</button>
+          <button class="filter-btn" type="button" data-filter="study" aria-pressed="false">学习</button>
         </div>
 
-        <p id="filter-empty" class="panel" hidden>这一格暂时是空白……换个分类看看吧。</p>
+        <p id="filter-empty" class="panel" hidden>这个分类下暂时没有项目。</p>
 
         <div class="manga-grid manga-grid--3">
           <!-- 01 -->
-          <article class="manga-card reveal" id="project-kg" data-category="web">
-            <div class="manga-card__cover manga-card__cover--blue">
+          <article class="manga-card reveal" id="project-genshin" data-category="kg">
+            <div class="manga-card__cover manga-card__cover--red">
               <span class="manga-card__num" aria-hidden="true">01</span>
               <img src="assets/img/covers/cover-kg.svg" alt="知识图谱网络插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
               <h3 class="manga-card__title">提瓦特编年史</h3>
               <p class="manga-card__desc">
-                把角色、事件与地点连成网络的知识图谱可视化系统。支持关系检索、时间线回放与星图探索。
+                一套从文本到知识图谱的完整流水线：实体抽取、别名管理、图谱去重与交互式星图可视化，支持拖动联动与时间线回放。
               </p>
               <div class="manga-card__meta">
-                <span class="tag tag--blue">知识图谱</span>
+                <span class="tag tag--red">知识图谱</span>
                 <span class="tag">Vue · Python</span>
+                <span class="tag tag--gold">私有仓库</span>
               </div>
             </div>
           </article>
 
           <!-- 02 -->
-          <article class="manga-card reveal" id="project-ui" data-category="design">
-            <div class="manga-card__cover manga-card__cover--yellow">
+          <article class="manga-card reveal" id="project-javiss" data-category="web">
+            <div class="manga-card__cover manga-card__cover--gold">
               <span class="manga-card__num" aria-hidden="true">02</span>
-              <img src="assets/img/covers/cover-ui.svg" alt="漫画风界面设计插画" loading="lazy" />
+              <img src="assets/img/covers/cover-javiss.svg" alt="培养方案与知识图谱插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
-              <h3 class="manga-card__title">漫画风组件库</h3>
+              <h3 class="manga-card__title">贾维·思</h3>
               <p class="manga-card__desc">
-                粗描边、硬投影、爆炸贴纸——一整套会讲故事的 UI 组件，专注高辨识度的视觉语言。
+                培养方案 PDF → 结构化抽取 → 学分守恒校验 → 知识图谱 → 成绩着色 → 缺口分析，支持局域网多人访问。
               </p>
               <div class="manga-card__meta">
-                <span class="tag tag--red">UI 设计</span>
-                <span class="tag tag--yellow">CSS</span>
+                <span class="tag tag--gold">Web 应用</span>
+                <span class="tag">Node.js</span>
               </div>
+              <a class="manga-card__arrow" href="https://github.com/Easyhyz/Javiss" target="_blank" rel="noopener">在 GitHub 查看 →</a>
             </div>
           </article>
 
           <!-- 03 -->
-          <article class="manga-card reveal" id="project-game" data-category="game">
-            <div class="manga-card__cover manga-card__cover--red">
+          <article class="manga-card reveal" id="project-textbook" data-category="web">
+            <div class="manga-card__cover manga-card__cover--ink">
               <span class="manga-card__num" aria-hidden="true">03</span>
-              <img src="assets/img/covers/cover-game.svg" alt="像素小游戏插画" loading="lazy" />
+              <img src="assets/img/covers/cover-textbook.svg" alt="教材精读与知识卡片插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
-              <h3 class="manga-card__title">像素跳跃</h3>
+              <h3 class="manga-card__title">书镜 · Textbook Lens</h3>
               <p class="manga-card__desc">
-                用 Canvas 写的小平台跳跃游戏，包含关卡编辑器和本地排行榜。
+                把教材 PDF / EPUB 在浏览器里神读：输入关键词，定位到章节与页码，并把命中内容提炼成可跳转的知识卡片。
               </p>
               <div class="manga-card__meta">
-                <span class="tag tag--purple">小游戏</span>
-                <span class="tag">Canvas</span>
+                <span class="tag">本地优先</span>
+                <span class="tag">PDF / EPUB</span>
+                <span class="tag tag--gold">未公开</span>
               </div>
             </div>
           </article>
 
           <!-- 04 -->
-          <article class="manga-card reveal" id="project-tool" data-category="tool">
-            <div class="manga-card__cover manga-card__cover--purple">
+          <article class="manga-card reveal" id="project-npc" data-category="kg">
+            <div class="manga-card__cover manga-card__cover--red">
               <span class="manga-card__num" aria-hidden="true">04</span>
-              <img src="assets/img/covers/cover-tool.svg" alt="终端命令行工具插画" loading="lazy" />
+              <img src="assets/img/covers/cover-npc.svg" alt="对话驱动的多人在线互动插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
-              <h3 class="manga-card__title">一键建站 CLI</h3>
+              <h3 class="manga-card__title">Interactive LLM-Powered NPCs</h3>
               <p class="manga-card__desc">
-                一条命令生成带漫画主题的静态站点，自动配置构建与部署脚本。
+                参与的开源协作：用大模型、语音与向量记忆，让游戏里的 NPC 能真正听懂你说话并记住你。
               </p>
               <div class="manga-card__meta">
-                <span class="tag">命令行</span>
-                <span class="tag tag--blue">自动化</span>
+                <span class="tag">开源协作</span>
+                <span class="tag tag--gold">Fork</span>
               </div>
+              <a class="manga-card__arrow" href="https://github.com/Easyhyz/Interactive-LLM-Powered-NPCs" target="_blank" rel="noopener">在 GitHub 查看 →</a>
             </div>
           </article>
 
           <!-- 05 -->
-          <article class="manga-card reveal" id="project-blog" data-category="web">
-            <div class="manga-card__cover">
+          <article class="manga-card reveal" id="project-site" data-category="web">
+            <div class="manga-card__cover manga-card__cover--gold">
               <span class="manga-card__num" aria-hidden="true">05</span>
-              <img src="assets/img/covers/cover-blog.svg" alt="漫画分镜博客插画" loading="lazy" />
+              <img src="assets/img/covers/cover-site.svg" alt="绯红与墨色的个人网站插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
-              <h3 class="manga-card__title">分镜博客主题</h3>
+              <h3 class="manga-card__title">这个网站</h3>
               <p class="manga-card__desc">
-                把文章排成漫画分格的博客主题，支持深色模式与目录导航。
+                零依赖的纯静态站：绯红与墨色主题、滚动入场、技能条、项目筛选，全部手写 HTML / CSS / JS。
               </p>
               <div class="manga-card__meta">
-                <span class="tag tag--yellow">博客</span>
-                <span class="tag">静态站点</span>
+                <span class="tag">纯静态</span>
+                <span class="tag">GitHub Pages</span>
               </div>
+              <a class="manga-card__arrow" href="https://github.com/Easyhyz/Easyhyz.github.io" target="_blank" rel="noopener">在 GitHub 查看 →</a>
             </div>
           </article>
 
           <!-- 06 -->
-          <article class="manga-card reveal" id="project-pixel" data-category="design">
-            <div class="manga-card__cover manga-card__cover--yellow">
+          <article class="manga-card reveal" id="project-study" data-category="study">
+            <div class="manga-card__cover manga-card__cover--rose">
               <span class="manga-card__num" aria-hidden="true">06</span>
-              <img src="assets/img/covers/cover-pixel.svg" alt="像素艺术实验插画" loading="lazy" />
+              <img src="assets/img/plum.svg" alt="梅枝插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
-              <h3 class="manga-card__title">8-BIT 像素实验</h3>
+              <h3 class="manga-card__title">学习记录</h3>
               <p class="manga-card__desc">
-                一组用 CSS 和 SVG 拼出的像素风插画与动效实验。
+                Python / C 的练手代码与课程笔记，陆续整理中。持续学习比一次做对更重要。
               </p>
               <div class="manga-card__meta">
-                <span class="tag tag--red">像素艺术</span>
-                <span class="tag">实验</span>
+                <span class="tag">Python / C</span>
+                <span class="tag">整理中</span>
               </div>
+              <a class="manga-card__arrow" href="https://github.com/Easyhyz?tab=repositories" target="_blank" rel="noopener">看 GitHub 仓库 →</a>
             </div>
           </article>
         </div>
@@ -171,11 +176,11 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© <span data-current-year>2026</span> 黄益智 · 用 ❤ 和咖啡制作</span>
+      <span>© <span data-current-year>2026</span> 黄益智 · 记录与创造</span>
       <div class="footer-links">
-        <a href="works.html">作品集</a>
+        <a href="works.html">项目</a>
         <a href="about.html">关于</a>
-        <a href="blog.html">博客</a>
+        <a href="blog.html">文章</a>
       </div>
     </div>
   </footer>

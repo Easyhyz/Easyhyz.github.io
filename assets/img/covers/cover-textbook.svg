@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="教材精读与知识卡片插画">
+  <defs>
+    <pattern id="hd4" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#f3e9d7" opacity=".10"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#3d2a22"/>
+  <rect width="640" height="360" fill="url(#hd4)"/>
+  <!-- 打开的书 -->
+  <g stroke="#1b1310" stroke-width="6" fill="#f3e9d7">
+    <path d="M70 80 L 310 96 L 310 286 L 70 270 Z"/>
+    <path d="M330 96 L 570 80 L 570 270 L 330 286 Z"/>
+    <path d="M320 96 L 320 286" fill="none"/>
+  </g>
+  <g fill="#1b1310">
+    <rect x="100" y="118" width="170" height="9" rx="4.5"/>
+    <rect x="100" y="142" width="130" height="9" rx="4.5"/>
+    <rect x="100" y="166" width="160" height="9" rx="4.5"/>
+    <rect x="100" y="200" width="120" height="9" rx="4.5" fill="#a32a20"/>
+    <rect x="360" y="118" width="170" height="9" rx="4.5"/>
+    <rect x="360" y="142" width="150" height="9" rx="4.5"/>
+    <rect x="360" y="166" width="110" height="9" rx="4.5"/>
+    <rect x="360" y="200" width="150" height="9" rx="4.5" fill="#a32a20"/>
+  </g>
+  <!-- 放大的关键词 -->
+  <g transform="translate(320 190)">
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#c9a227" stroke-width="5" stroke-dasharray="10 8"/>
+  </g>
+  <g transform="rotate(-5 540 300)">
+    <rect x="430" y="286" width="170" height="46" rx="8" fill="#c9a227" stroke="#1b1310" stroke-width="5"/>
+    <text x="515" y="317" font-family="STZhongsong, SimSun, serif" font-size="22" font-weight="700" fill="#1b1310" text-anchor="middle">定位 · 提炼</text>
+  </g>
+</svg>

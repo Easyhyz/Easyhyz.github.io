@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>从零上线我的第一个个人网站 — 黄益智</title>
+  <meta name="description" content="从本地文件夹到 GitHub Pages 根域名，一个晚上做完的事。" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="logo" href="../index.html">
+        <span class="logo-mark" aria-hidden="true">黄</span>
+        黄益智<span class="dot-red">.dev</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../works.html">项目</a></li>
+        <li><a href="../about.html">关于我</a></li>
+        <li><a href="../blog.html" class="active">文章</a></li>
+      </ul>
+      <a class="nav-cta" href="../index.html#contact">来打个招呼</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="post-hero">
+        <div class="container">
+          <h1>从零上线我的第一个个人网站</h1>
+          <div class="meta">
+            <span class="tag tag--gold">建站</span>
+            <span class="tag">记录</span>
+            <span class="dot">·</span>
+            <span>2026 年 12 月 24 日</span>
+            <span class="dot">·</span>
+            <span>约 4 分钟读完</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="post-body">
+        <p>
+          这个网站是我第一次从零搭起一个上线的个人主页。目标很简单：不用框架、不用构建，
+          一个文件夹就能跑，还要能永久免费地挂在互联网上。
+        </p>
+
+        <h2>为什么是纯静态</h2>
+        <p>
+          个人网站的核心内容就是几页文字、几张插画和一点交互。静态站没有数据库、没有后端要维护，
+          GitHub Pages 托管都免费，也不会有“服务器过期了”的焦虑。
+        </p>
+        <p>目录结构最后长这样：</p>
+        <pre><code>Easyhyz.github.io/
+├── index.html        # 首页
+├── works.html        # 项目（带分类筛选）
+├── about.html        # 关于我
+├── blog.html         # 文章列表
+├── 404.html          # 找不到页面
+├── assets/           # css / js / 插画
+└── posts/            # 每一篇文章一个 HTML 文件</code></pre>
+
+        <h2>一个晚上做对的几件事</h2>
+        <ol>
+          <li><strong>先上线，再打磨。</strong>网站刚能打开的那一刻最有成就感，后面的修改都是锦上添花。</li>
+          <li><strong>用相对路径。</strong>站内全部写成 <code>assets/css/style.css</code> 这种相对地址，
+            无论以后挂在子路径还是根域名都不会坏。</li>
+          <li><strong>把可访问性顺手做好。</strong>加上 <code>&lt;meta name="viewport"&gt;</code>、
+            键盘焦点样式，还有对 <code>prefers-reduced-motion</code> 的尊重。</li>
+        </ol>
+
+        <h2>踩过的坑</h2>
+        <p>
+          一开始仓库名是项目名，网站地址带着一长串子路径，分享出去不好看。
+          后来才明白 GitHub 的用户站点仓库必须叫 <code>&lt;用户名&gt;.github.io</code>，
+          改完仓库名，地址立刻变成干净的根域名。
+        </p>
+        <blockquote>
+          文件夹重命名时记得先停掉正在使用它的本地服务器，否则 Windows 会提示
+          “文件正在被另一进程占用”。
+        </blockquote>
+
+        <h2>下一步</h2>
+        <p>
+          站点地基已经有了，接下来就是把项目和笔记一篇篇放进来。
+          内容会变，但这个站点的第一个晚上值得记下来。
+        </p>
+      </div>
+
+      <div class="post-footer">
+        <a class="btn btn--ghost btn--sm" href="../blog.html">← 返回文章列表</a>
+        <a class="btn btn--primary btn--sm" href="../works.html">看看项目 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <span data-current-year>2026</span> 黄益智 · 记录与创造</span>
+      <div class="footer-links">
+        <a href="../works.html">项目</a>
+        <a href="../about.html">关于</a>
+        <a href="../blog.html">文章</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

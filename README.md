@@ -1,76 +1,151 @@
-# 漫画风个人网站
+# 黄益智 · 个人网站
 
-一个纯静态、零依赖、可直接部署的个人网站模板，包含作品集、简历页和博客。
+零依赖的纯静态个人网站：项目、关于、文章。绯红与墨色主题，全部手写 HTML / CSS / JS，无构建步骤。
+
+线上地址：<https://easyhyz.github.io/>
 
 ## 预览
 
-没有构建步骤，直接用浏览器打开 `index.html` 即可。想用本地服务器（推荐，路径行为与线上一致）：
+直接用浏览器打开 `index.html`，或起一个本地服务器（推荐，路径行为与线上一致）：
 
-```bash
-# 任选其一
+```powershell
+cd D:\code\GitHub\project\Easyhyz.github.io
 python -m http.server 5173
-npx serve .
+# 打开 http://localhost:5173
 ```
-
-然后访问 <http://localhost:5173>。
 
 ## 目录结构
 
 ```
-personal-site/
+Easyhyz.github.io/
 ├── index.html            # 首页
-├── works.html            # 作品集（带分类筛选）
-├── about.html            # 关于 / 简历（技能条 + 时间线）
-├── blog.html             # 博客列表
+├── works.html            # 项目（带分类筛选）
+├── about.html            # 关于我（技能条 + 时间线）
+├── blog.html             # 文章列表
 ├── 404.html              # 404 页面
 ├── favicon.svg
 ├── assets/
-│   ├── css/style.css     # 设计系统与全部样式
-│   ├── js/main.js        # 导航、滚动动画、技能条、筛选
+│   ├── css/style.css     # 全部样式（配色变量在文件顶部）
+│   ├── js/main.js        # 导航、滚动动画、技能条、项目筛选
 │   └── img/
-│       ├── avatar.svg    # 头像插画
+│       ├── avatar.svg    # 头像
+│       ├── plum.svg      # 梅枝（首页/装饰）
+│       ├── butterfly-light.svg / butterfly.svg  # 蝴蝶
+│       ├── ghost.svg     # 小幽灵（联系区装饰）
+│       ├── seal.svg      # 方形印章图标
 │       └── covers/       # 各项目的 SVG 封面
-└── posts/
-    ├── post-1.html       # 示例文章 1
-    └── post-2.html       # 示例文章 2
+├── posts/
+│   └── first-site.html   # 文章模板（照抄它写新文章）
+└── tools/
+    └── validate.py       # HTML 结构与链接校验
 ```
 
-校验 HTML 结构和内部链接（需要 Python + lxml）：
+## 添加一个项目
 
-```bash
-python tools/validate.py
+1. 复制一张卡片，粘贴进 `works.html` 的 `<div class="manga-grid manga-grid--3">` 里。
+2. 改 `id`（例如 `id="project-xxx"`，首页链接可指向 `works.html#project-xxx`）、`data-category`、编号、封面、标题、描述与标签。
+3. 封面图放 `assets/img/covers/`，命名如 `cover-xxx.svg`。
+4. 想加新的筛选分类：在筛选按钮区加一个
+   `<button class="filter-btn" data-filter="xxx">分类名</button>`，卡片上写 `data-category="xxx"` 即可。
+
+```html
+<article class="manga-card reveal" id="project-xxx" data-category="web">
+  <div class="manga-card__cover manga-card__cover--red">
+    <span class="manga-card__num" aria-hidden="true">07</span>
+    <img src="assets/img/covers/cover-xxx.svg" alt="项目封面描述" loading="lazy" />
+  </div>
+  <div class="manga-card__body">
+    <h3 class="manga-card__title">项目名</h3>
+    <p class="manga-card__desc">一两句话说明它做了什么。</p>
+    <div class="manga-card__meta">
+      <span class="tag tag--red">分类标签</span>
+      <span class="tag">技术栈</span>
+    </div>
+    <a class="manga-card__arrow" href="https://github.com/Easyhyz/仓库名" target="_blank" rel="noopener">在 GitHub 查看 →</a>
+  </div>
+</article>
 ```
 
-## 改成你自己的
+封面配色可选 `--red` / `--gold` / `--ink` / `--rose`（不写则默认红）。
 
-1. **名字与文案**：全局搜索替换 `黄益智`、`hello@example.com`、GitHub / X 链接。
-2. **颜色**：修改 `assets/css/style.css` 顶部的 `:root` 变量（`--ink`、`--paper`、`--yellow`、`--red`、`--blue`）。
-3. **头像**：替换 `assets/img/avatar.svg`，或在 HTML 里换成自己的图片（建议 1:1）。
-4. **作品**：在 `works.html` 里复制一张 `.manga-card`，修改 `data-category`（可选 `web` / `design` / `game` / `tool`）与内容。
-5. **文章**：在 `posts/` 下新增 HTML 文件，照抄 `post-1.html` 的结构，然后在 `blog.html` 和首页里加上链接。
-6. **字体**：当前优先使用系统中文字体（幼圆 / 华文琥珀 / Comic Sans）。
-   想用更统一的漫画字体，可在 `<head>` 里引入 Google Fonts 的 `ZCOOL KuaiLe`，再确认 CSS 变量 `--font-display` 里的字体名。
+## 添加一篇文章
+
+1. 复制 `posts/first-site.html` 为 `posts/新文件名.html`（英文短横线命名）。
+2. 改 `<title>`、`<meta name="description">`、`<h1>`、日期与标签；正文从 `<div class="post-body">` 开始写。
+3. 正文支持：`<h2>`、`<h3>`、`<p>`、`<ul>/<ol>`、`<blockquote>`、`<pre><code>`（代码块）、`<code>`（行内代码）。
+4. 在 `blog.html` 和 `index.html` 的文章列表里各加一张 `.post-card`：
+
+```html
+<a class="post-card reveal" href="posts/新文件名.html">
+  <div class="post-card__date"><strong>05</strong><span>2027 · 01</span></div>
+  <div>
+    <h3 class="post-card__title">文章标题</h3>
+    <p class="post-card__excerpt">一句话摘要。</p>
+    <div class="post-card__meta">
+      <span class="tag tag--gold">标签</span>
+    </div>
+  </div>
+</a>
+```
+
+## 编辑页面
+
+- 每个页面都是独立的 HTML，顶部是导航，中间是 `<main>`，底部是页脚。
+- 想改首页文案：打开 `index.html`，直接改对应标签里的文字。
+- 导航项在所有页面各有一份；改导航要 6 个 HTML 文件一起改。
+- 改完运行校验：
+
+```powershell
+python tools/validate.py   # 检查标签闭合、链接、图片 alt
+```
+
+## 修改配色
+
+全部颜色在 `assets/css/style.css` 顶部的 `:root` 里：
+
+```css
+:root {
+  --ink: #1b1310;      /* 墨黑：文字、边框、深色底 */
+  --paper: #f5ecdc;    /* 纸色：页面底色 */
+  --paper-2: #fbf5e9;  /* 卡片底色 */
+  --red: #a32a20;      /* 绯红：主强调色 */
+  --red-2: #7d1f19;    /* 深绯：跑马灯、次强调 */
+  --gold: #c9a227;     /* 金：点缀、标题线、按钮 */
+  --rose: #dfa3a0;     /* 梅粉：标签 */
+  --muted: #6f5c4d;    /* 次要文字 */
+}
+```
+
+改这 8 个变量，全站配色一起变。边框粗细和投影在下面的 `--border`、`--shadow`。
+
+## 修改符号与装饰
+
+| 元素 | 位置 | 改法 |
+|---|---|---|
+| 站点 logo 的「黄」字 | 各 HTML 的 `<span class="logo-mark">` | 改文字，或换成 `<img>` |
+| 章节编号「壹 / 贰」 | `index.html` 的 `.badge-num` | 改文字 |
+| 首页梅枝 | `index.html` 的 `.hero-plum` | 换 `assets/img/plum.svg` 或删掉该 `<img>` |
+| 蝴蝶 | `.butterfly` 的 `<img>` | 换图或删除；尺寸在 CSS `.butterfly` |
+| 联系区小幽灵 | `.contact-ghost` | 换图或删除 |
+| 跑马灯文字 | `.marquee-track` | 改 `<span>` 里的词 |
+| 印章式贴纸 | `.sticker` | 改文字；颜色在 CSS `.sticker` |
+| 标题下划线 | CSS `.section-title::after` | 改渐变色或高度 |
 
 ## 部署
 
-### GitHub Pages
-1. 在 GitHub 新建仓库，把本目录内容推到 `main` 分支（确保 `index.html` 在根目录）。
-2. Settings → Pages → Source 选 `main` / `(root)`。
-3. 访问 `https://<用户名>.github.io/<仓库名>/`。
+GitHub Pages，当前发布源是 `main` 分支 `/ (root)`：
 
-### Vercel / Netlify
-- 新建项目 → 关联仓库 → Framework 选 **Other** → Build command 留空 → Output directory 填 `.` → 部署。
+```powershell
+git add -A
+git commit -m "更新内容"
+git push
+```
 
-### 自定义域名
-在托管平台填写域名，然后加一条 CNAME 记录指向平台给的地址，证书会自动签发。
+推完约一两分钟线上自动更新。以后买域名，在 Settings → Pages 的 Custom domain 填域名并配 DNS 即可。
 
 ## 无障碍与性能
 
 - 语义化标签、`skip-link`、`aria` 属性、键盘可见焦点
-- 尊重 `prefers-reduced-motion`，关闭动画与平滑滚动
-- 纯 HTML/CSS/JS，无框架无构建，首屏只加载一张 SVG 头像
-- 图片均为内联 SVG，体积小、任意缩放不失真
-
-## 许可
-
-内容与插画可自由用于个人项目，替换为自己的即可。
+- 尊重 `prefers-reduced-motion`
+- 纯 HTML/CSS/JS，无框架无构建
+- 插画全部是 SVG，体积小、缩放不失真

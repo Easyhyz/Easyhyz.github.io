@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>黄益智 — 漫画风个人网站</title>
-  <meta name="description" content="黄益智的个人网站：作品集、简历与博客，用漫画分镜的方式讲述代码与创作的故事。" />
-  <meta property="og:title" content="黄益智 — 漫画风个人网站" />
-  <meta property="og:description" content="作品集 · 简历 · 博客，一页一格，连载中。" />
+  <title>黄益智 — 个人网站</title>
+  <meta name="description" content="黄益智的个人网站：浙江理工大学智能科学与技术专业在读，这里记录我的项目、笔记与想法。" />
+  <meta property="og:title" content="黄益智 — 个人网站" />
+  <meta property="og:description" content="项目 · 笔记 · 想法，一页一格，持续更新中。" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -19,46 +19,49 @@
   <header class="site-header">
     <nav class="nav" aria-label="主导航">
       <a class="logo" href="index.html">
-        <span class="logo-mark" aria-hidden="true">墨</span>
-        黄益智<span style="color:var(--red);">.dev</span>
+        <span class="logo-mark" aria-hidden="true">黄</span>
+        黄益智<span class="dot-red">.dev</span>
       </a>
       <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
       <ul class="nav-links">
         <li><a href="index.html" class="active">首页</a></li>
-        <li><a href="works.html">作品集</a></li>
-        <li><a href="about.html">关于 / 简历</a></li>
-        <li><a href="blog.html">博客</a></li>
+        <li><a href="works.html">项目</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="blog.html">文章</a></li>
       </ul>
-      <a class="nav-cta" href="#contact">来打招呼！</a>
+      <a class="nav-cta" href="#contact">来打个招呼</a>
     </nav>
   </header>
 
   <main id="main">
     <!-- ===== Hero ===== -->
     <section class="hero">
+      <img class="hero-plum" src="assets/img/plum.svg" alt="" aria-hidden="true" />
       <div class="container hero-grid">
         <div>
           <div class="hero-kicker reveal">
-            <span class="tag tag--red">连载中</span> 第 01 话 · 自我介绍
+            <span class="tag tag--red">在读</span> 浙江理工大学 · 24 级
           </div>
           <h1 class="hero-title reveal">
             你好，我是<br />
             <span class="accent">黄益智</span>
           </h1>
           <p class="hero-lead reveal">
-            一个把代码当作分镜、把项目当作连载的创作者。
-            这里存放我的作品、经历和灵感碎片——欢迎翻页。
+            计算机科学与技术学院（人工智能学院）智能科学与技术专业。
+            喜欢把数据、文本和想法做成能点、能看、能玩的东西——欢迎随便翻翻。
           </p>
           <div class="hero-actions reveal">
-            <a class="btn btn--primary" href="works.html">翻看作品集 →</a>
-            <a class="btn btn--ghost" href="blog.html">读博客</a>
+            <a class="btn btn--primary" href="works.html">看看项目 →</a>
+            <a class="btn btn--ghost" href="blog.html">读文章</a>
           </div>
         </div>
 
         <div class="hero-figure reveal">
-          <span class="sticker">主角登场！</span>
+          <img class="butterfly butterfly--a" src="assets/img/butterfly-light.svg" alt="" aria-hidden="true" />
+          <img class="butterfly butterfly--b" src="assets/img/butterfly-light.svg" alt="" aria-hidden="true" />
+          <span class="sticker">持续更新</span>
           <div class="hero-avatar">
-            <img src="assets/img/avatar.svg" alt="黄益智的漫画头像" width="360" height="360" />
+            <img src="assets/img/avatar.svg" alt="墨色与绯红的抽象人物剪影" width="340" height="340" />
           </div>
         </div>
       </div>
@@ -67,8 +70,8 @@
     <!-- ===== 跑马灯 ===== -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>网页开发 <em>★</em> UI 设计 <em>★</em> 知识图谱 <em>★</em> 数据可视化 <em>★</em> 写作 <em>★</em> 像素艺术 <em>★</em></span>
-        <span>网页开发 <em>★</em> UI 设计 <em>★</em> 知识图谱 <em>★</em> 数据可视化 <em>★</em> 写作 <em>★</em> 像素艺术 <em>★</em></span>
+        <span>知识图谱 <em>·</em> 数据可视化 <em>·</em> 智能科学 <em>·</em> Web 开发 <em>·</em> 文本处理 <em>·</em> 持续学习中 <em>·</em></span>
+        <span>知识图谱 <em>·</em> 数据可视化 <em>·</em> 智能科学 <em>·</em> Web 开发 <em>·</em> 文本处理 <em>·</em> 持续学习中 <em>·</em></span>
       </div>
     </div>
 
@@ -76,50 +79,50 @@
     <section class="section section--tight">
       <div class="container">
         <div class="stats">
-          <div class="stat reveal"><strong>3+</strong><span>年开发经验</span></div>
-          <div class="stat reveal"><strong>12</strong><span>个上线项目</span></div>
-          <div class="stat reveal"><strong>20+</strong><span>篇技术文章</span></div>
-          <div class="stat reveal"><strong>∞</strong><span>杯咖啡</span></div>
+          <div class="stat reveal"><strong>2024</strong><span>入学年份</span></div>
+          <div class="stat reveal"><strong>3</strong><span>个个人项目</span></div>
+          <div class="stat reveal"><strong>1</strong><span>个开源协作</span></div>
+          <div class="stat reveal"><strong>∞</strong><span>待探索的问题</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 精选作品 ===== -->
+    <!-- ===== 精选项目 ===== -->
     <section class="section" id="works-preview">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title"><span class="badge-num" aria-hidden="true">01</span>精选作品</h2>
-          <a class="btn btn--sm" href="works.html">全部作品 →</a>
+          <h2 class="section-title"><span class="badge-num" aria-hidden="true">壹</span>精选项目</h2>
+          <a class="btn btn--sm" href="works.html">全部项目 →</a>
         </div>
 
         <div class="manga-grid">
-          <a class="manga-card reveal" href="works.html#project-kg">
-            <div class="manga-card__cover manga-card__cover--blue">
+          <a class="manga-card reveal" href="works.html#project-genshin">
+            <div class="manga-card__cover manga-card__cover--red">
               <span class="manga-card__num" aria-hidden="true">01</span>
               <img src="assets/img/covers/cover-kg.svg" alt="知识图谱网络插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
               <h3 class="manga-card__title">提瓦特编年史</h3>
-              <p class="manga-card__desc">一个把角色、事件与地点连成网络的知识图谱可视化系统。</p>
+              <p class="manga-card__desc">从文本中抽取人物、地点与事件，构建可交互的知识图谱可视化系统。</p>
               <div class="manga-card__meta">
-                <span class="tag tag--blue">知识图谱</span>
-                <span class="tag">数据可视化</span>
+                <span class="tag tag--red">知识图谱</span>
+                <span class="tag">Vue · Python</span>
               </div>
               <span class="manga-card__arrow">查看详情 →</span>
             </div>
           </a>
 
-          <a class="manga-card reveal" href="works.html#project-ui">
-            <div class="manga-card__cover manga-card__cover--yellow">
+          <a class="manga-card reveal" href="works.html#project-javiss">
+            <div class="manga-card__cover manga-card__cover--gold">
               <span class="manga-card__num" aria-hidden="true">02</span>
-              <img src="assets/img/covers/cover-ui.svg" alt="漫画风界面设计插画" loading="lazy" />
+              <img src="assets/img/covers/cover-javiss.svg" alt="培养方案与知识图谱插画" loading="lazy" />
             </div>
             <div class="manga-card__body">
-              <h3 class="manga-card__title">漫画风组件库</h3>
-              <p class="manga-card__desc">粗描边、硬投影、爆炸贴纸——一套会讲故事的 UI 组件。</p>
+              <h3 class="manga-card__title">贾维·思</h3>
+              <p class="manga-card__desc">把培养方案 PDF 变成可检索的知识图谱，做学分校验与课程缺口分析。</p>
               <div class="manga-card__meta">
-                <span class="tag tag--red">UI 设计</span>
-                <span class="tag tag--yellow">前端</span>
+                <span class="tag tag--gold">Web 应用</span>
+                <span class="tag">Node.js</span>
               </div>
               <span class="manga-card__arrow">查看详情 →</span>
             </div>
@@ -132,31 +135,19 @@
     <section class="section" style="padding-top:0;">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title"><span class="badge-num" aria-hidden="true">02</span>最新连载</h2>
+          <h2 class="section-title"><span class="badge-num" aria-hidden="true">贰</span>最近在写</h2>
           <a class="btn btn--sm" href="blog.html">全部文章 →</a>
         </div>
 
         <div class="post-list">
-          <a class="post-card reveal" href="posts/post-1.html">
-            <div class="post-card__date"><strong>18</strong><span>2026 · 06</span></div>
+          <a class="post-card reveal" href="posts/first-site.html">
+            <div class="post-card__date"><strong>24</strong><span>2026 · 12</span></div>
             <div>
-              <h3 class="post-card__title">用漫画分镜思维设计个人网站</h3>
-              <p class="post-card__excerpt">为什么粗边框和硬投影能让人一眼记住？聊聊漫画视觉语言在网页里的三个用法。</p>
+              <h3 class="post-card__title">从零上线我的第一个个人网站</h3>
+              <p class="post-card__excerpt">一个晚上，从本地文件夹到 GitHub Pages 根域名——记下这次建站里真正有用的经验。</p>
               <div class="post-card__meta">
-                <span class="tag tag--yellow">设计</span>
-                <span class="tag">前端</span>
-              </div>
-            </div>
-          </a>
-
-          <a class="post-card reveal" href="posts/post-2.html">
-            <div class="post-card__date"><strong>02</strong><span>2026 · 06</span></div>
-            <div>
-              <h3 class="post-card__title">从零搭一个不写代码的个人网站</h3>
-              <p class="post-card__excerpt">托管、域名、部署，一份给新手的极简上线清单，半小时内让网站跑起来。</p>
-              <div class="post-card__meta">
-                <span class="tag tag--blue">教程</span>
-                <span class="tag">部署</span>
+                <span class="tag tag--gold">建站</span>
+                <span class="tag">记录</span>
               </div>
             </div>
           </a>
@@ -167,14 +158,15 @@
     <!-- ===== 联系 ===== -->
     <section class="contact-band" id="contact">
       <div class="container">
-        <h2 class="reveal">下一话，主角是你</h2>
+        <img class="contact-ghost" src="assets/img/ghost.svg" alt="" aria-hidden="true" />
+        <h2 class="reveal">聊一聊？</h2>
         <p class="reveal">
-          有合作、想法或者只是想打个招呼？我在邮箱和各大平台等着你的来信。
+          对项目、技术或者别的什么都感兴趣，欢迎来信。邮箱是最快找到我的方式。
         </p>
         <div class="contact-links reveal">
-          <a class="btn btn--primary" href="mailto:hello@example.com">发邮件</a>
-          <a class="btn btn--blue" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn--red" href="https://x.com/" target="_blank" rel="noopener">X / 推特</a>
+          <a class="btn btn--primary" href="mailto:h2546419945@163.com">发邮件</a>
+          <a class="btn btn--ghost" href="https://github.com/Easyhyz" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--ghost" href="works.html">项目</a>
         </div>
       </div>
     </section>
@@ -183,11 +175,11 @@
   <!-- ===== 页脚 ===== -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© <span data-current-year>2026</span> 黄益智 · 用 ❤ 和咖啡制作</span>
+      <span>© <span data-current-year>2026</span> 黄益智 · 记录与创造</span>
       <div class="footer-links">
-        <a href="works.html">作品集</a>
+        <a href="works.html">项目</a>
         <a href="about.html">关于</a>
-        <a href="blog.html">博客</a>
+        <a href="blog.html">文章</a>
         <a href="#main">回到顶部</a>
       </div>
     </div>

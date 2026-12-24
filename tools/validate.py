@@ -32,10 +32,10 @@ for f in sorted(ROOT.rglob("*.html")):
         target = (f.parent / url.split("#")[0].split("?")[0]).resolve()
         if not target.exists():
             problems.append(f"{f.relative_to(ROOT)}: 悬空链接 {url}")
-    # 3. 图片必须 alt
+    # 3. 图片必须带 alt 属性（装饰图可留空 alt=""）
     for img in doc.xpath("//img"):
-        if not (img.get("alt") or "").strip():
-            problems.append(f"{f.relative_to(ROOT)}: 图片缺少 alt ({img.get('src')})")
+        if img.get("alt") is None:
+            problems.append(f"{f.relative_to(ROOT)}: 图片缺少 alt 属性 ({img.get('src')})")
     # 4. 非 void 标签的朴素闭合检查（用正则做逐标签栈）
     import re
     stack: list[str] = []
