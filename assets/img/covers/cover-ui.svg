@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="漫画风界面设计插画">
+  <defs>
+    <pattern id="hd2" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#1a1a22" opacity=".14"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#ffd23f"/>
+  <rect width="640" height="360" fill="url(#hd2)"/>
+  <rect x="70" y="50" width="500" height="270" rx="18" fill="#fffdf6" stroke="#1a1a22" stroke-width="8"/>
+  <rect x="70" y="50" width="500" height="52" rx="18" fill="#1a1a22"/>
+  <g fill="#ff4d5a"><circle cx="100" cy="76" r="8"/><circle cx="126" cy="76" r="8"/><circle cx="152" cy="76" r="8" fill="#35d0c0"/></g>
+  <rect x="230" y="64" width="180" height="24" rx="12" fill="#fff8e8" opacity=".9"/>
+  <g stroke="#1a1a22" stroke-width="6">
+    <rect x="100" y="130" width="140" height="80" rx="10" fill="#3a7bfd"/>
+    <rect x="260" y="130" width="140" height="80" rx="10" fill="#ff4d5a"/>
+    <rect x="420" y="130" width="120" height="80" rx="10" fill="#35d0c0"/>
+    <rect x="100" y="232" width="210" height="30" rx="15" fill="#fff8e8"/>
+    <rect x="330" y="232" width="90" height="30" rx="15" fill="#ffd23f"/>
+    <rect x="440" y="232" width="100" height="30" rx="15" fill="#1a1a22"/>
+  </g>
+  <rect x="240" y="300" width="160" height="14" rx="7" fill="#1a1a22"/>
+  <g transform="rotate(8 540 80)">
+    <rect x="470" y="36" width="130" height="48" rx="10" fill="#ff4d5a" stroke="#1a1a22" stroke-width="6"/>
+    <text x="535" y="70" font-family="Comic Sans MS, Microsoft YaHei, sans-serif" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">设计感！</text>
+  </g>
+</svg>

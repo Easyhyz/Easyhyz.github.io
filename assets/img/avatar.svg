@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="漫画风格头像：戴眼镜的少年">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.6" fill="#1a1a22" opacity=".25"/>
+    </pattern>
+    <clipPath id="clipCircle">
+      <circle cx="200" cy="200" r="200"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clipCircle)">
+    <!-- 背景 -->
+    <rect width="400" height="400" fill="#3a7bfd"/>
+    <rect width="400" height="400" fill="url(#dots)"/>
+    <!-- 速度线 -->
+    <g stroke="#fff" stroke-width="3" opacity=".35">
+      <line x1="200" y1="200" x2="-10" y2="40"/>
+      <line x1="200" y1="200" x2="330" y2="-10"/>
+      <line x1="200" y1="200" x2="420" y2="150"/>
+      <line x1="200" y1="200" x2="40" y2="410"/>
+      <line x1="200" y1="200" x2="410" y2="380"/>
+    </g>
+
+    <!-- 身体 / 衣服 -->
+    <path d="M70 420 C 80 320, 140 280, 200 280 C 260 280, 320 320, 330 420 Z"
+          fill="#ff4d5a" stroke="#1a1a22" stroke-width="8"/>
+    <!-- 领口 -->
+    <path d="M160 290 L200 340 L240 290" fill="none" stroke="#1a1a22" stroke-width="8" stroke-linejoin="round"/>
+
+    <!-- 脖子 -->
+    <rect x="178" y="250" width="44" height="50" rx="18" fill="#ffd9a8" stroke="#1a1a22" stroke-width="8"/>
+
+    <!-- 头 -->
+    <circle cx="200" cy="180" r="92" fill="#ffe2b8" stroke="#1a1a22" stroke-width="8"/>
+
+    <!-- 头发 -->
+    <path d="M108 168 C 100 88, 150 56, 200 56 C 254 56, 300 90, 292 168
+             C 282 138, 266 122, 246 130 C 240 112, 224 104, 208 112
+             C 196 96, 170 100, 160 122 C 142 118, 126 138, 122 160
+             C 118 168, 112 172, 108 168 Z"
+          fill="#1a1a22"/>
+    <!-- 呆毛 -->
+    <path d="M204 60 C 214 30, 246 26, 256 46 C 240 44, 226 54, 220 72"
+          fill="none" stroke="#1a1a22" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- 眉毛 -->
+    <path d="M148 150 q 22 -12 44 0" fill="none" stroke="#1a1a22" stroke-width="7" stroke-linecap="round"/>
+    <path d="M208 150 q 22 -12 44 0" fill="none" stroke="#1a1a22" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- 眼睛 -->
+    <circle cx="170" cy="182" r="18" fill="#fff" stroke="#1a1a22" stroke-width="6"/>
+    <circle cx="230" cy="182" r="18" fill="#fff" stroke="#1a1a22" stroke-width="6"/>
+    <circle cx="173" cy="184" r="8" fill="#1a1a22"/>
+    <circle cx="233" cy="184" r="8" fill="#1a1a22"/>
+    <circle cx="176" cy="180" r="3" fill="#fff"/>
+    <circle cx="236" cy="180" r="3" fill="#fff"/>
+
+    <!-- 眼镜 -->
+    <g fill="none" stroke="#1a1a22" stroke-width="7">
+      <rect x="142" y="162" width="56" height="40" rx="14"/>
+      <rect x="202" y="162" width="56" height="40" rx="14"/>
+      <path d="M198 180 h4"/>
+      <path d="M142 176 L 118 168"/>
+      <path d="M258 176 L 282 168"/>
+    </g>
+
+    <!-- 腮红 -->
+    <ellipse cx="140" cy="216" rx="14" ry="8" fill="#ff8a8f" opacity=".75"/>
+    <ellipse cx="260" cy="216" rx="14" ry="8" fill="#ff8a8f" opacity=".75"/>
+
+    <!-- 嘴巴 -->
+    <path d="M182 224 q 18 20 36 0" fill="#ff4d5a" stroke="#1a1a22" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- 高光 -->
+    <path d="M128 120 q 14 -24 42 -30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+  </g>
+</svg>
