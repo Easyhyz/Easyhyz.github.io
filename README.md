@@ -28,10 +28,10 @@ Easyhyz.github.io/
 │   ├── css/style.css     # 全部样式（配色变量在文件顶部）
 │   ├── js/main.js        # 导航、滚动动画、技能条、项目筛选
 │   └── img/
-│       ├── avatar.svg    # 头像
+│       ├── avatar.jpg    # 头像（正方形照片，首页与关于页共用）
 │       ├── plum.svg      # 梅枝（首页/装饰）
-│       ├── butterfly-light.svg / butterfly.svg  # 蝴蝶
-│       ├── ghost.svg     # 小幽灵（联系区装饰）
+│       ├── butterfly-light.svg  # 蝴蝶（首页飘动装饰）
+│       ├── chibi.svg     # Q 版小人（联系区右下角装饰）
 │       ├── seal.svg      # 方形印章图标
 │       └── covers/       # 各项目的 SVG 封面
 ├── posts/
@@ -126,7 +126,8 @@ python tools/validate.py   # 检查标签闭合、链接、图片 alt
 | 章节编号「壹 / 贰」 | `index.html` 的 `.badge-num` | 改文字 |
 | 首页梅枝 | `index.html` 的 `.hero-plum` | 换 `assets/img/plum.svg` 或删掉该 `<img>` |
 | 蝴蝶 | `.butterfly` 的 `<img>` | 换图或删除；尺寸在 CSS `.butterfly` |
-| 联系区小幽灵 | `.contact-ghost` | 换图或删除 |
+| 联系区 Q 版小人 | `.contact-chibi` | 换 `assets/img/chibi.svg` 或删掉该 `<img>` |
+| 站点图标 | `favicon.svg` | 现在是红色方印 + 无穷符号 |
 | 跑马灯文字 | `.marquee-track` | 改 `<span>` 里的词 |
 | 印章式贴纸 | `.sticker` | 改文字；颜色在 CSS `.sticker` |
 | 标题下划线 | CSS `.section-title::after` | 改渐变色或高度 |
