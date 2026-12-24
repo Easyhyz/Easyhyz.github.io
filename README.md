@@ -43,7 +43,7 @@ python tools/validate.py
 
 ## 改成你自己的
 
-1. **名字与文案**：全局搜索替换 `墨小墨`、`hello@example.com`、GitHub / X 链接。
+1. **名字与文案**：全局搜索替换 `黄益智`、`hello@example.com`、GitHub / X 链接。
 2. **颜色**：修改 `assets/css/style.css` 顶部的 `:root` 变量（`--ink`、`--paper`、`--yellow`、`--red`、`--blue`）。
 3. **头像**：替换 `assets/img/avatar.svg`，或在 HTML 里换成自己的图片（建议 1:1）。
 4. **作品**：在 `works.html` 里复制一张 `.manga-card`，修改 `data-category`（可选 `web` / `design` / `game` / `tool`）与内容。
