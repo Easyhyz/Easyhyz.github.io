@@ -1900,7 +1900,7 @@ async function openBookBuffer(
         size,
         lastOpenedAt: Date.now(),
       }).catch(() => {});
-      schedulePositionSave();
+      if (!restored) schedulePositionSave();
     }
     if (restored) {
       showToast(
