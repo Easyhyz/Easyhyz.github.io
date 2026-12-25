@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#0c0c11"/>
-  <rect x="4" y="4" width="56" height="56" rx="8" fill="#e01e30" stroke="#0c0c11" stroke-width="4"/>
+  <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#0c1329"/>
+  <polygon points="32,5 55,18.5 55,45.5 32,59 9,45.5 9,18.5" fill="#ff2a45" stroke="#ff8a99" stroke-width="1.5"/>
   <!-- 无穷符号 -->
   <path d="M32 32 C 27 22 18 20 14 26 C 10 32 14 42 22 42 C 29 42 32 32 32 32
            C 32 32 35 22 42 22 C 50 22 54 32 50 38 C 46 44 37 42 32 32"
-        fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 星点 -->
+  <circle cx="15" cy="15" r="1.6" fill="#4de3ff"/>
+  <circle cx="49" cy="48" r="1.6" fill="#4de3ff"/>
 </svg>

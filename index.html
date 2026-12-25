@@ -14,6 +14,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
 
   <!-- ===== 导航 ===== -->
   <header class="site-header">
@@ -56,9 +57,12 @@
         </div>
 
         <div class="hero-figure reveal">
-          <span class="sticker">持续更新</span>
-          <div class="hero-avatar">
-            <img src="assets/img/avatar.jpg" alt="黄益智的头像：黑色短发、红色连帽衫与耳机的少年" width="340" height="340" />
+          <span class="sticker">SYSTEM · ONLINE</span>
+          <div class="hero-avatar-wrap">
+            <img class="hero-ring" src="assets/img/ring.svg" alt="" aria-hidden="true" />
+            <div class="hero-avatar">
+              <img src="assets/img/avatar.jpg" alt="黄益智的头像：黑色短发、红色连帽衫与耳机的少年" width="340" height="340" />
+            </div>
           </div>
         </div>
       </div>
@@ -155,11 +159,34 @@
     <!-- ===== 联系 ===== -->
     <section class="contact-band" id="contact">
       <div class="container">
-        <img class="contact-chibi" src="assets/img/chibi.svg" alt="" aria-hidden="true" />
-        <h2 class="reveal">聊一聊？</h2>
-        <p class="reveal">
-          对项目、技术或者别的什么都感兴趣，欢迎来信。邮箱是最快找到我的方式。
-        </p>
+        <div class="contact-head reveal">
+          <span class="hud-label">contact channel</span>
+          <h2>建立通讯连接</h2>
+          <p class="lead">
+            对项目、技术或者别的什么都感兴趣，欢迎来信。QQ、微信和邮箱都能找到我。
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-item">
+            <span class="contact-item__icon" aria-hidden="true">QQ</span>
+            <div class="contact-item__body">
+              <span class="contact-item__label">Tencent QQ</span>
+              <span class="contact-item__value" id="qq-value">2546419945</span>
+            </div>
+            <button class="copy-btn" type="button" data-copy="#qq-value" aria-label="复制 QQ 号">复制</button>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-item__icon" aria-hidden="true">WX</span>
+            <div class="contact-item__body">
+              <span class="contact-item__label">WeChat</span>
+              <span class="contact-item__value" id="wx-value">h2408358386</span>
+            </div>
+            <button class="copy-btn" type="button" data-copy="#wx-value" aria-label="复制微信号">复制</button>
+          </div>
+        </div>
+
         <div class="contact-links reveal">
           <a class="btn btn--primary" href="mailto:h2546419945@163.com">发邮件</a>
           <a class="btn btn--ghost" href="https://github.com/Easyhyz" target="_blank" rel="noopener">GitHub</a>

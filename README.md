@@ -1,6 +1,6 @@
 # 黄益智 · Easy
 
-零依赖的纯静态个人网站：项目、关于、文章。红黑动漫风，全部手写 HTML / CSS / JS，无构建步骤。
+零依赖的纯静态个人网站：项目、关于、文章。**星空 × 机械（Mecha / HUD）**主题，全部手写 HTML / CSS / JS，无构建步骤。
 
 线上地址：<https://easyhyz.github.io/>
 
@@ -18,24 +18,35 @@ python -m http.server 5173
 
 ```
 Easyhyz.github.io/
-├── index.html            # 首页
+├── index.html            # 首页（星空 Hero + 星环头像）
 ├── works.html            # 项目（带分类筛选）
 ├── about.html            # 关于我（技能条 + 时间线）
 ├── blog.html             # 文章列表
 ├── 404.html              # 404 页面
-├── favicon.svg           # 站点图标：红底白 ∞
+├── favicon.svg           # 站点图标：六边形红底白 ∞
 ├── assets/
 │   ├── css/style.css     # 全部样式（配色变量在文件顶部）
-│   ├── js/main.js        # 导航、滚动动画、技能条、项目筛选
+│   ├── js/main.js        # 导航、滚动动画、技能条、筛选、星空画布、复制联系方式
 │   └── img/
 │       ├── avatar.jpg    # 头像（正方形照片，首页与关于页共用）
-│       ├── chibi.svg     # Q 版小人（联系区右下角装饰）
+│       ├── ring.svg      # 头像外的机械星环（缓慢旋转）
 │       └── covers/       # 各项目的 SVG 封面
 ├── posts/
 │   └── first-site.html   # 文章模板（照抄它写新文章）
 └── tools/
     └── validate.py       # HTML 结构与链接校验
 ```
+
+## 主题要点
+
+| 元素 | 做法 |
+|---|---|
+| 星空背景 | 每个页面都有 `<canvas class="stars" id="stars">`，JS 绘制随机星点 + 呼吸闪烁 + 偶发流星 |
+| 机械 HUD | 卡片/面板四角有红青 L 形角标（纯 CSS 多重背景），按钮与日期块是斜切角 |
+| 头像 | 圆形照片 + 缓慢旋转的机械星环 `ring.svg` + 红色辉光 |
+| 配色 | 深空 `#05060f` / 面板 `#0c1329` / 主红 `#ff2a45` / 青 `#4de3ff` |
+| 网格 | 页面底层有 64px 细网格 + 顶部 Hero 区域有径向渐隐网格 |
+| 联系方式 | 首页底部「建立通讯连接」：QQ、微信两张卡片各带「复制」按钮，外加邮件与 GitHub |
 
 ## 添加一个项目
 
@@ -63,7 +74,7 @@ Easyhyz.github.io/
 </article>
 ```
 
-封面配色可选 `--red` / `--crimson` / `--black` / `--ember`（不写则默认黑）。
+封面底色可选 `--red` / `--crimson` / `--black` / `--ember`（不写则默认深空色）。
 
 ## 添加一篇文章
 
@@ -96,35 +107,49 @@ Easyhyz.github.io/
 python tools/validate.py   # 检查标签闭合、链接、图片 alt
 ```
 
+## 修改联系方式
+
+首页 `index.html` 的 `<section class="contact-band" id="contact">` 里：
+
+```html
+<span class="contact-item__value" id="qq-value">2546419945</span>
+...
+<span class="contact-item__value" id="wx-value">h2408358386</span>
+```
+
+直接改这两个 `<span>` 里的文字即可，「复制」按钮会自动跟着复制新内容。
+邮箱在 `mailto:` 链接里，同样直接改。`data-copy="#qq-value"` 指向要复制的元素 id。
+
 ## 修改配色
 
 全部颜色在 `assets/css/style.css` 顶部的 `:root` 里：
 
 ```css
 :root {
-  --ink: #0c0c11;      /* 墨黑：文字、边框、深色底 */
-  --paper: #f3f3f7;    /* 底色 */
-  --paper-2: #ffffff;  /* 卡片底色 */
-  --red: #e01e30;      /* 正红：主强调色 */
-  --red-2: #a5111c;    /* 深红：次强调 */
-  --red-soft: #ffe3e5; /* 浅红：标签底 */
-  --muted: #5b5b69;    /* 次要文字 */
+  --bg: #05060f;          /* 深空底色 */
+  --card: #0c1329;        /* 面板底色 */
+  --text: #e9efff;        /* 主文字 */
+  --dim: #93a3c9;         /* 次要文字 */
+  --red: #ff2a45;         /* 主红：按钮、强调 */
+  --cyan: #4de3ff;        /* 青色：HUD 角标、数据 */
+  --line: #2a3a66;        /* 边框线 */
 }
 ```
 
-改这 7 个变量，全站配色一起变。边框粗细和投影在下面的 `--border`、`--shadow`。
+改这几个变量，全站配色一起变。发光强度看 `--glow-red` / `--glow-cyan`。
 
 ## 修改符号与装饰
 
 | 元素 | 位置 | 改法 |
 |---|---|---|
 | 左上角 logo 的 ∞ | 各 HTML 的 `<span class="logo-mark">` | 改文字/符号，或换成 `<img>` |
-| 章节编号「壹 / 贰」 | `index.html` 的 `.badge-num` | 改文字 |
-| 联系区 Q 版小人 | `.contact-chibi` | 换 `assets/img/chibi.svg` 或删掉该 `<img>` |
-| 站点图标 | `favicon.svg` | 红底白 ∞，可直接编辑 SVG |
+| 章节编号「壹 / 贰」 | `index.html` 的 `.badge-num` | 改文字（六边形徽章，CSS 画的） |
+| 头像外机械星环 | `index.html` 的 `.hero-ring` | 换 `assets/img/ring.svg` 或删掉该 `<img>` |
+| 星空背景 | 各页面的 `<canvas id="stars">` + `main.js` 第 6 节 | 改星点密度、闪烁速度、流星概率 |
+| 站点图标 | `favicon.svg` | 六边形红底白 ∞，可直接编辑 SVG |
 | 跑马灯文字 | `.marquee-track` | 改 `<span>` 里的词 |
-| 斜切贴纸 | `.sticker` | 改文字；位置在 CSS `.sticker` |
-| 标题底线 | CSS `.section-title::after` | 改颜色或高度 |
+| 状态贴纸 | `.sticker` | 改文字（如 `SYSTEM · ONLINE`） |
+| 卡片四角角标 | CSS `.panel` 等规则里的多重背景 | 改 `background-size` 里的 14px 长度 |
 
 ## 部署
 
@@ -141,6 +166,7 @@ git push
 ## 无障碍与性能
 
 - 语义化标签、`skip-link`、`aria` 属性、键盘可见焦点
-- 尊重 `prefers-reduced-motion`
+- 尊重 `prefers-reduced-motion`：关闭动画与滚动，星空只画一次静态星点
+- 星空用 `requestAnimationFrame` 按需重绘，`devicePixelRatio` 最高取 2，窗口 resize 时重建
 - 纯 HTML/CSS/JS，无框架无构建
 - 插画全部是 SVG，体积小、缩放不失真
