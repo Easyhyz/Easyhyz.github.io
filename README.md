@@ -51,20 +51,21 @@ Easyhyz.github.io/
 **重新同步（本地改了书镜之后）**：
 
 ```powershell
-# 从 book-lens 的 public 覆盖到本站子目录
-Copy-Item -Path 'D:\code\GitHub\project\textbook-lens\public\*' `
-          -Destination 'D:\code\GitHub\project\Easyhyz.github.io\textbook-lens' -Recurse -Force
+cd D:\code\GitHub\project\textbook-lens
+
+# 只同步文件（会跑本站校验，但不提交）
+node scripts/sync-site.mjs
+
+# 同步 + 提交 + 推送到本站仓库
+node scripts/sync-site.mjs --push
 ```
 
-注意：覆盖会把 `textbook-lens/index.html` 里加的「返回 Easy.dev」顶部条冲掉，需要重新加上（见下方）。
-同步后 `git add -A && git commit && git push`。
+脚本会把书镜的 `public/` 整个镜像到本站的 `textbook-lens/`，并只提交这个子目录，不会带上其他未跟踪文件。详细说明见书镜仓库的 README。
 
-**顶部返回条**：`textbook-lens/index.html` 的 `<body>` 第一行插入了一段固定定位的
-`div[data-easy-back]`，左上是 `< 返回 Easy.dev`（指向 `../index.html`），右上显示
-`TEXTBOOK LENS · ONLINE`。若想改回原样，删掉这个 div 和紧随其后的 `<div style="height:34px"></div>`
-即可（那是给原顶栏让出的高度）。
+**顶部返回条**：现在由书镜自身的 `js/site-bar.js` 在运行时注入，只在 `/textbook-lens/` 子路径下显示
+（左侧 `< 返回 Easy.dev` 指向 `../index.html`，右侧 `TEXTBOOK LENS · ONLINE`）。同步不会再覆盖它，本地直接运行书镜时也不会显示。
 
-所有资源都是相对路径（`./css`、`./vendor`、`./samples`），所以挂在 `/textbook-lens/` 子路径下正常。
+所有资源都是相对路径（`./css`、`./vendor`、`./samples`），所以挂在 `/textbook-lens/` 子路径下正常。书镜还支持本地书库：上传过的教材与上次阅读位置保存在浏览器 IndexedDB 中，首页可继续上次阅读。
 
 ## 主题要点
 

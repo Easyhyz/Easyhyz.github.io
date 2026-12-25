@@ -869,6 +869,154 @@ mark {
 }
 
 /* ------------------------------------------------------------
+   3b. local library（上传教材的本地书库）
+   ------------------------------------------------------------ */
+
+.library {
+  padding: 6px 0 30px;
+}
+
+.library-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.library-head .eyebrow {
+  margin-bottom: 8px;
+}
+
+.library-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.library-desc {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.library-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.lib-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px 18px 15px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lib-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.lib-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lib-format {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.lib-time {
+  color: var(--muted-2);
+  font-size: 10.5px;
+}
+
+.lib-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.lib-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.lib-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.lib-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+
+.lib-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 3px;
+  flex-wrap: wrap;
+}
+
+.lib-actions .btn {
+  padding: 7px 13px;
+  font-size: 12.5px;
+}
+
+.lib-actions .lib-delete {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.lib-actions .lib-delete:hover {
+  color: var(--red);
+  background: var(--red-soft);
+  border-color: rgba(184, 76, 54, 0.2);
+}
+
+/* 顶栏“书库”按钮在移动端也保留 */
+#btnLibrary {
+  display: inline-flex;
+}
+
+/* ------------------------------------------------------------
    4. workspace shell
    ------------------------------------------------------------ */
 
@@ -2549,6 +2697,16 @@ mark {
 
   .landing-foot {
     padding-bottom: 22px;
+  }
+
+  .library-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .library-list {
+    grid-template-columns: 1fr;
   }
 
   .insights-head {

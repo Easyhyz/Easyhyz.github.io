@@ -13,7 +13,19 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
 problems: list[str] = []
 checked = 0
 
-for f in sorted(ROOT.rglob("*.html")):
+# 可选：只校验指定目录或 HTML 文件，例如 `python tools/validate.py textbook-lens`
+cli_targets = [Path(arg).resolve() for arg in sys.argv[1:]]
+if cli_targets:
+    html_files: list[Path] = []
+    for target in cli_targets:
+        if target.is_dir():
+            html_files.extend(sorted(target.rglob("*.html")))
+        elif target.suffix.lower() == ".html" and target.exists():
+            html_files.append(target)
+else:
+    html_files = sorted(ROOT.rglob("*.html"))
+
+for f in html_files:
     checked += 1
     raw = f.read_text(encoding="utf-8")
     doc = lh.fromstring(raw)

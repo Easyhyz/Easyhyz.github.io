@@ -7,6 +7,15 @@ import {
   TYPE_META,
   getSectionContentLength,
 } from "./engine.js";
+import {
+  bookIdForFile,
+  listBooks,
+  getBook,
+  getBookBuffer,
+  saveBookFile,
+  patchBook,
+  deleteBook,
+} from "./library.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -43,6 +52,9 @@ const state = {
   loading: false,
   resizeTimer: 0,
   drawerOpen: false,
+  bookId: null,
+  restoreScrollRatio: null,
+  positionTimer: 0,
 };
 
 const refs = {
@@ -109,6 +121,9 @@ const refs = {
   btnOpenInsights: $("btnOpenInsights"),
   btnCloseInsights: $("btnCloseInsights"),
   sidebar: $("sidebar"),
+  btnLibrary: $("btnLibrary"),
+  librarySection: $("librarySection"),
+  libraryList: $("libraryList"),
 };
 
 /* ------------------------------- utils ------------------------------- */
@@ -185,6 +200,89 @@ function debounce(fn, wait) {
     clearTimeout(timer);
     timer = window.setTimeout(() => fn(...args), wait);
   };
+}
+
+function formatBytes(bytes) {
+  if (!bytes) return "";
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function formatRelativeTime(timestamp) {
+  if (!timestamp) return "";
+  const diff = Date.now() - timestamp;
+  if (diff < 60000) return "刚刚";
+  if (diff < 3600000) return `${Math.floor(diff / 60000)} 分钟前`;
+  if (diff < 86400000) return `${Math.floor(diff / 3600000)} 小时前`;
+  if (diff < 7 * 86400000) return `${Math.floor(diff / 86400000)} 天前`;
+  return new Date(timestamp).toLocaleDateString("zh-CN");
+}
+
+/* ------------------------- 阅读位置：记住 & 恢复 ------------------------- */
+
+function currentPosition() {
+  const container = refs.viewerScroll;
+  const max = container.scrollHeight - container.clientHeight;
+  return {
+    page: state.currentPage,
+    zoom: state.zoom,
+    sectionId: state.activeSectionId || null,
+    scrollRatio: max > 0 ? clamp(container.scrollTop / max, 0, 1) : 0,
+    updatedAt: Date.now(),
+  };
+}
+
+function schedulePositionSave() {
+  if (!state.bookId || !state.model) return;
+  clearTimeout(state.positionTimer);
+  state.positionTimer = window.setTimeout(savePositionNow, 350);
+}
+
+async function savePositionNow() {
+  if (!state.bookId || !state.model) return;
+  clearTimeout(state.positionTimer);
+  try {
+    await patchBook(state.bookId, {
+      position: currentPosition(),
+      lastOpenedAt: Date.now(),
+    });
+  } catch {
+    /* 存储不可用时不影响阅读 */
+  }
+}
+
+function applyPosition(position) {
+  if (!position || !state.model) return false;
+  const model = state.model;
+  state.currentPage = clamp(Number(position.page) || 1, 1, model.pageCount);
+  state.zoom = clamp(Number(position.zoom) || 1, 0.6, 2.4);
+  const section = position.sectionId
+    ? model.sectionById.get(position.sectionId)
+    : null;
+  const active = section || currentPageSection();
+  if (active) {
+    state.activeSectionId = active.id;
+    state.activeChapterId = active.chapterId ?? active.id;
+    state.knowledgeScopeId = active.id;
+    expandAncestors(active);
+  }
+  state.focusLineId = null;
+  state.pendingScroll = false;
+  state.restoreScrollRatio =
+    typeof position.scrollRatio === "number" ? clamp(position.scrollRatio, 0, 1) : 0;
+  return true;
+}
+
+function applyRestoreScroll() {
+  if (state.restoreScrollRatio == null) return;
+  const ratio = state.restoreScrollRatio;
+  state.restoreScrollRatio = null;
+  requestAnimationFrame(() => {
+    if (!state.model) return;
+    const container = refs.viewerScroll;
+    const max = container.scrollHeight - container.clientHeight;
+    container.scrollTop = max > 0 ? Math.round(max * ratio) : 0;
+  });
 }
 
 /* ------------------------------- loading ------------------------------- */
@@ -274,6 +372,7 @@ function resetSearchState() {
 function resetDocumentState() {
   state.currentPage = 1;
   state.renderedPage = 0;
+  state.restoreScrollRatio = null;
   state.renderToken += 1;
   if (state.renderTask) {
     try {
@@ -923,6 +1022,7 @@ function activateHitById(hitId) {
   state.currentPage = hit.page;
   state.focusLineId = null;
   state.pendingScroll = true;
+  state.restoreScrollRatio = null;
   const section = model.sectionById.get(hit.sectionId);
   if (section) expandAncestors(section);
   setSideTab("results");
@@ -933,6 +1033,7 @@ function activateHitById(hitId) {
   renderViewerChrome();
   renderViewer();
   closeDrawersIfMobile();
+  schedulePositionSave();
 }
 
 function stepHit(delta) {
@@ -1044,6 +1145,7 @@ async function renderViewerPage() {
     refs.pdfPage.hidden = false;
     refs.viewerLoading.hidden = true;
     drawHighlights();
+    applyRestoreScroll();
   } catch (error) {
     if (error?.name === "RenderingCancelledException") return;
     if (token !== state.renderToken) return;
@@ -1131,6 +1233,7 @@ function renderEpubPage() {
       el("div", "epub-empty", "这一节没有可显示的文字内容（可能只包含图片）。")
     );
     state.pendingScroll = false;
+    applyRestoreScroll();
     return;
   }
 
@@ -1168,6 +1271,7 @@ function renderEpubPage() {
     });
     state.pendingScroll = false;
   }
+  applyRestoreScroll();
 }
 
 function drawHighlights() {
@@ -1284,11 +1388,13 @@ function goToPage(pageNum) {
   state.currentPage = target;
   state.focusLineId = null;
   state.pendingScroll = false;
+  state.restoreScrollRatio = null;
   const searching = Boolean(state.search?.total);
   if (!searching) syncContextToPage();
   refs.viewerScroll.scrollTop = 0;
   renderViewerChrome();
   renderViewer();
+  schedulePositionSave();
 }
 
 function selectSection(sectionId) {
@@ -1302,6 +1408,7 @@ function selectSection(sectionId) {
   state.currentPage = section.page;
   state.focusLineId = section.startLineId;
   state.pendingScroll = true;
+  state.restoreScrollRatio = null;
   expandAncestors(section);
   state.sideTab = "outline";
   refs.viewerScroll.scrollTop = 0;
@@ -1313,6 +1420,7 @@ function selectSection(sectionId) {
   renderViewerChrome();
   renderViewer();
   closeDrawersIfMobile();
+  schedulePositionSave();
 }
 
 function jumpToPoint(pointIndex) {
@@ -1324,6 +1432,7 @@ function jumpToPoint(pointIndex) {
   state.currentPage = line.page;
   state.focusLineId = point.lineId;
   state.pendingScroll = true;
+  state.restoreScrollRatio = null;
   if (point.sectionId && model.sectionById.has(point.sectionId)) {
     state.activeSectionId = point.sectionId;
     state.activeChapterId = model.sectionById.get(point.sectionId).chapterId;
@@ -1333,6 +1442,7 @@ function jumpToPoint(pointIndex) {
   renderViewerChrome();
   renderViewer();
   closeDrawersIfMobile();
+  schedulePositionSave();
 }
 
 /* ------------------------------- copy ------------------------------- */
@@ -1516,6 +1626,7 @@ function bindEvents() {
       state.activeHitId || state.focusLineId
     );
     renderViewer(true);
+    schedulePositionSave();
   });
   refs.btnZoomIn.addEventListener("click", () => {
     state.zoom = clamp(Math.round((state.zoom + 0.1) * 10) / 10, 0.6, 2.4);
@@ -1523,6 +1634,7 @@ function bindEvents() {
       state.activeHitId || state.focusLineId
     );
     renderViewer(true);
+    schedulePositionSave();
   });
   refs.btnFit.addEventListener("click", () => {
     state.zoom = 1;
@@ -1530,6 +1642,7 @@ function bindEvents() {
       state.activeHitId || state.focusLineId
     );
     renderViewer(true);
+    schedulePositionSave();
   });
 
   refs.knowledgeList.addEventListener("click", (event) => {
@@ -1544,6 +1657,56 @@ function bindEvents() {
   refs.btnCloseSidebar.addEventListener("click", closeDrawers);
   refs.btnCloseInsights.addEventListener("click", closeDrawers);
   refs.drawerBackdrop.addEventListener("click", closeDrawers);
+
+  refs.viewerScroll.addEventListener(
+    "scroll",
+    () => {
+      if (state.bookId) schedulePositionSave();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("pagehide", () => {
+    savePositionNow();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) savePositionNow();
+  });
+
+  if (refs.btnLibrary) {
+    refs.btnLibrary.addEventListener("click", async () => {
+      await savePositionNow();
+      state.bookId = null;
+      refs.workspace.hidden = true;
+      refs.landing.hidden = false;
+      refs.topbar.classList.remove("is-doc");
+      refs.docChip.hidden = true;
+      refs.btnLibrary.hidden = true;
+      document.body.classList.remove("is-reading");
+      document.title = "书镜 · 把关键词放回教材原文";
+      window.scrollTo({ top: 0 });
+      refreshLibrary();
+    });
+  }
+
+  if (refs.libraryList) {
+    refs.libraryList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-library-action]");
+      if (!button) return;
+      const id = button.dataset.bookId;
+      const action = button.dataset.libraryAction;
+      if (action === "open") openLibraryBook(id, false);
+      else if (action === "restart") openLibraryBook(id, true);
+      else if (action === "delete") {
+        const title = button.dataset.bookTitle || "这本书";
+        if (window.confirm(`从本地书库删除《${title}》？`)) {
+          deleteBook(id)
+            .catch(() => showToast("删除失败，请重试", true))
+            .finally(() => refreshLibrary());
+        }
+      }
+    });
+  }
 
   document.addEventListener("keydown", (event) => {
     if (refs.workspace.hidden) return;
@@ -1602,12 +1765,38 @@ function handleFile(file) {
     try {
       setLoadingProgress(2, "正在读取文件…");
       const buffer = await file.arrayBuffer();
+      const format = isEpub ? "epub" : "pdf";
+      const bookId = bookIdForFile(file);
+      let previous = null;
+      let saved = false;
+      try {
+        previous = await getBook(bookId);
+        await saveBookFile(bookId, buffer, {
+          name: file.name,
+          title: previous?.title || file.name,
+          size: file.size,
+          format,
+          addedAt: previous?.addedAt || Date.now(),
+          lastOpenedAt: Date.now(),
+          pageCount: previous?.pageCount || 0,
+          chars: previous?.chars || 0,
+          position: previous?.position || null,
+        });
+        saved = true;
+      } catch (error) {
+        console.warn("[library] 保存失败", error);
+      }
       await openBookBuffer(
         buffer,
         file.name,
         file.size,
         false,
-        isEpub ? "epub" : "pdf"
+        format,
+        {
+          bookId: saved ? bookId : null,
+          restorePosition: previous?.position || null,
+          savedToLibrary: saved,
+        }
       );
     } catch (error) {
       hideLoading();
@@ -1649,7 +1838,8 @@ async function openBookBuffer(
   fileName,
   size,
   isSample = false,
-  formatHint = null
+  formatHint = null,
+  options = {}
 ) {
   try {
     const isEpub = formatHint
@@ -1675,11 +1865,16 @@ async function openBookBuffer(
     state.model = result.model;
     resetDocumentState();
     defineInitialContext(state.model);
+    state.bookId = options.bookId || null;
+    const restored = Boolean(
+      options.restorePosition && applyPosition(options.restorePosition)
+    );
 
     refs.landing.hidden = true;
     refs.workspace.hidden = false;
     refs.topbar.classList.add("is-doc");
     document.body.classList.add("is-reading");
+    if (refs.btnLibrary) refs.btnLibrary.hidden = false;
     closeDrawersIfMobile();
 
     renderDocumentMeta();
@@ -1696,6 +1891,26 @@ async function openBookBuffer(
     hideLoading();
     renderViewer();
 
+    if (state.bookId) {
+      patchBook(state.bookId, {
+        title: state.model.title,
+        pageCount: state.model.pageCount,
+        stats: state.model.stats || null,
+        format: state.model.format,
+        size,
+        lastOpenedAt: Date.now(),
+      }).catch(() => {});
+      schedulePositionSave();
+    }
+    if (restored) {
+      showToast(
+        `已回到上次阅读：第 ${state.currentPage} ${pageUnit()}`,
+        false,
+        3200
+      );
+    } else if (options.savedToLibrary) {
+      showToast("已保存到本地书库，下次可直接继续阅读", false, 3200);
+    }
     if (isSample) {
       showToast(
         isEpub
@@ -1704,9 +1919,11 @@ async function openBookBuffer(
       );
       if (window.matchMedia("(min-width: 1025px)").matches) refs.searchInput.focus();
     }
+    return true;
   } catch (error) {
     hideLoading();
     showToast(error?.message || "解析教材失败，请确认文件完好", true, 5200);
+    return false;
   }
 }
 
@@ -1729,6 +1946,113 @@ function defineInitialContext(model) {
   state.zoom = 1;
 }
 
+/* ------------------------------- library ------------------------------- */
+
+async function refreshLibrary() {
+  if (!refs.librarySection || !refs.libraryList) return;
+  const books = await listBooks();
+  if (!books.length) {
+    refs.librarySection.hidden = true;
+    refs.libraryList.replaceChildren();
+    return;
+  }
+  refs.librarySection.hidden = false;
+  refs.libraryList.replaceChildren();
+  for (const book of books) {
+    const unit = book.format === "epub" ? "节" : "页";
+    const card = el("article", "lib-card");
+    const top = el("div", "lib-top");
+    top.append(
+      el("span", "lib-format", book.format === "epub" ? "EPUB" : "PDF"),
+      el("span", "lib-time", formatRelativeTime(book.lastOpenedAt || book.addedAt))
+    );
+    const title = el("h3", "lib-title", book.title || book.name || "未命名教材");
+
+    const position = book.position || null;
+    const page = position
+      ? clamp(Number(position.page) || 1, 1, book.pageCount || 1)
+      : 1;
+    const metaBits = [];
+    if (book.pageCount) metaBits.push(`${book.pageCount} ${unit}`);
+    if (book.size) metaBits.push(formatBytes(book.size));
+    if (position?.page) metaBits.push(`上次读到第 ${page} ${unit}`);
+    const meta = el("p", "lib-meta", metaBits.join(" · "));
+
+    const progress = el("div", "lib-progress");
+    const fill = el("i");
+    const percent = book.pageCount
+      ? clamp(Math.round((page / book.pageCount) * 100), 0, 100)
+      : 0;
+    fill.style.width = `${percent}%`;
+    progress.append(fill);
+
+    const actions = el("div", "lib-actions");
+    const openButton = el(
+      "button",
+      "btn btn-primary lib-open",
+      position?.page ? "继续阅读" : "打开阅读"
+    );
+    openButton.type = "button";
+    openButton.dataset.libraryAction = "open";
+    openButton.dataset.bookId = book.id;
+    actions.append(openButton);
+    if (position?.page) {
+      const restartButton = el("button", "btn btn-ghost", "从头开始");
+      restartButton.type = "button";
+      restartButton.dataset.libraryAction = "restart";
+      restartButton.dataset.bookId = book.id;
+      actions.append(restartButton);
+    }
+    const deleteButton = el("button", "icon-btn lib-delete", "×");
+    deleteButton.type = "button";
+    deleteButton.title = "从本地书库删除";
+    deleteButton.setAttribute(
+      "aria-label",
+      `从本地书库删除《${book.title || book.name || "教材"}》`
+    );
+    deleteButton.dataset.libraryAction = "delete";
+    deleteButton.dataset.bookId = book.id;
+    deleteButton.dataset.bookTitle = book.title || book.name || "";
+    actions.append(deleteButton);
+
+    card.append(top, title, meta, progress, actions);
+    refs.libraryList.append(card);
+  }
+}
+
+async function openLibraryBook(id, restart = false) {
+  if (state.loading) return;
+  const book = await getBook(id);
+  if (!book) {
+    showToast("没有找到这本书", true);
+    return;
+  }
+  const buffer = await getBookBuffer(id);
+  if (!buffer) {
+    showToast("本地书库里的教材文件丢失了，请重新上传", true, 4200);
+    refreshLibrary();
+    return;
+  }
+  showLoading(book.name, "正在打开本地书库…");
+  try {
+    setLoadingProgress(4, "正在读取本地书库…");
+    await openBookBuffer(
+      buffer,
+      book.name,
+      book.size || buffer.byteLength,
+      false,
+      book.format,
+      {
+        bookId: id,
+        restorePosition: restart ? null : book.position || null,
+      }
+    );
+  } catch (error) {
+    hideLoading();
+    showToast(error?.message || "打开教材失败", true, 5200);
+  }
+}
+
 /* ------------------------------- init ------------------------------- */
 
 async function init() {
@@ -1744,6 +2068,11 @@ async function init() {
   renderKnowledge();
   showLoading("", "正在准备…");
   hideLoading();
+
+  if (navigator.storage?.persist) {
+    navigator.storage.persist().catch(() => {});
+  }
+  refreshLibrary();
 
   // 允许通过 ?sample=1 / ?sample=epub 直接载入示例教材，方便分享演示链接
   const params = new URLSearchParams(window.location.search);

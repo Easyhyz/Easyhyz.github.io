@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
@@ -9,12 +9,6 @@
   <link rel="stylesheet" href="./css/app.css" />
 </head>
 <body>
-  <div data-easy-back="true" style="position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 14px;background:rgba(5,6,15,0.92);border-bottom:1px solid #2a3a66;font-family:Consolas,Menlo,monospace;font-size:12px;color:#93a3c9;backdrop-filter:blur(8px)">
-    <a href="../index.html" style="color:#4de3ff;text-decoration:none;font-weight:700">&lt; 返回 Easy.dev</a>
-    <span style="color:#ff2a45;letter-spacing:.14em">TEXTBOOK LENS · ONLINE</span>
-  </div>
-  <div style="height:34px"></div>
-
   <header class="topbar" id="topbar">
     <div class="brand" aria-label="书镜 Textbook Lens">
       <div class="brand-mark" aria-hidden="true">
@@ -44,6 +38,7 @@
 
     <div class="topbar-actions">
       <span class="local-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="5" y="10.5" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 本地解析</span>
+      <button class="btn btn-ghost" id="btnLibrary" type="button" title="返回本地书库" hidden>书库</button>
       <button class="btn btn-ghost" id="btnSample" type="button" title="加载示例 PDF">示例 PDF</button>
       <button class="btn btn-primary" id="btnUpload" type="button" aria-label="上传教材 PDF 或 EPUB">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M12 16V5m0 0L8 9m4-4 4 4M5 16.5v1.6c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4v-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -59,6 +54,17 @@
   </header>
 
   <main id="landing" class="landing">
+    <section class="library" id="librarySection" hidden aria-label="本地书库">
+      <div class="library-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>LOCAL LIBRARY · 本地书库</div>
+          <h2>继续上次的阅读</h2>
+          <p class="library-desc">上传过的教材与阅读位置保存在这台设备的浏览器里，下次打开可以接着读。</p>
+        </div>
+      </div>
+      <div class="library-list" id="libraryList"></div>
+    </section>
+
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span>LOCAL-FIRST READING · 教材精读工具</div>
@@ -263,6 +269,7 @@
 
   <script src="./vendor/pdfjs/pdf.min.js"></script>
   <script src="./vendor/jszip/jszip.min.js"></script>
+  <script src="./js/site-bar.js"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
