@@ -149,16 +149,21 @@
 
     function seedStars() {
       stars = [];
-      var count = Math.round((w * h) / 9000);
+      /* 繁星：按面积铺满，约每 2600px² 一颗，手机上也有 240+ 颗 */
+      var count = Math.max(240, Math.round((w * h) / 2600));
       for (var i = 0; i < count; i++) {
-        var r = Math.random();
+        var roll = Math.random();
+        var isBig = roll > 0.95;
+        var isMid = roll > 0.78;
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: r < 0.86 ? Math.random() * 0.9 + 0.3 : Math.random() * 1.4 + 0.9,
-          base: Math.random() * 0.45 + 0.35,
+          r: isBig ? Math.random() * 1.6 + 1.6 : (isMid ? Math.random() * 0.9 + 0.85 : Math.random() * 0.75 + 0.4),
+          base: Math.random() * 0.5 + 0.35,
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.9 + 0.3,
+          speed: Math.random() * 0.9 + 0.25,
+          /* 少数亮星带十字芒与光晕 */
+          flare: isBig,
           hue: Math.random() < 0.14 ? '255, 90, 110' : (Math.random() < 0.3 ? '120, 220, 255' : '224, 234, 255')
         });
       }
@@ -184,14 +189,42 @@
         var s = stars[i];
         var a = s.base + Math.sin(t * s.speed + s.phase) * 0.28;
         if (a < 0.08) a = 0.08;
-        ctx.fillStyle = 'rgba(' + s.hue + ',' + a.toFixed(3) + ')';
+        var color = 'rgba(' + s.hue + ',' + a.toFixed(3) + ')';
+        ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
+
+        if (s.flare) {
+          /* 十字星芒 + 柔和光晕，让亮星更像「星」而不是圆点 */
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, a * 0.9);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          var len = s.r * (2.6 + Math.sin(t * s.speed * 0.7 + s.phase) * 0.8);
+          ctx.beginPath();
+          ctx.moveTo(s.x - len, s.y);
+          ctx.lineTo(s.x + len, s.y);
+          ctx.moveTo(s.x, s.y - len);
+          ctx.lineTo(s.x, s.y + len);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.35, a * 0.35);
+          var g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4.5);
+          g.addColorStop(0, 'rgba(' + s.hue + ',0.9)');
+          g.addColorStop(1, 'rgba(' + s.hue + ',0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
       }
 
       if (!reduced) {
-        if (shooting.length < 3 && Math.random() < 0.006) spawnShooting();
+        if (shooting.length < 4 && Math.random() < 0.009) spawnShooting();
         for (var j = shooting.length - 1; j >= 0; j--) {
           var sh = shooting[j];
           var dx = Math.cos(sh.ang);
