@@ -33,9 +33,37 @@ Easyhyz.github.io/
 │       └── covers/       # 各项目的 SVG 封面
 ├── posts/
 │   └── first-site.html   # 文章模板（照抄它写新文章）
-└── tools/
-    └── validate.py       # HTML 结构与链接校验
+├── textbook-lens/        # 书镜（子项目，独立页面，从 public/ 拷贝而来）
+│   ├── index.html
+│   ├── css/ js/ samples/ vendor/
+├── tools/
+│   └── validate.py       # HTML 结构与链接校验
 ```
+
+## 子项目：书镜 Textbook Lens
+
+线上访问：<https://easyhyz.github.io/textbook-lens/>
+
+书镜是纯前端应用（PDF/EPUB 在浏览器本地解析，不上传服务器），因此可以直接作为静态子目录
+放到本站，无需后端。它原本的入口在 `D:\code\GitHub\project\textbook-lens\public\`。
+
+**重新同步（本地改了书镜之后）**：
+
+```powershell
+# 从 book-lens 的 public 覆盖到本站子目录
+Copy-Item -Path 'D:\code\GitHub\project\textbook-lens\public\*' `
+          -Destination 'D:\code\GitHub\project\Easyhyz.github.io\textbook-lens' -Recurse -Force
+```
+
+注意：覆盖会把 `textbook-lens/index.html` 里加的「返回 Easy.dev」顶部条冲掉，需要重新加上（见下方）。
+同步后 `git add -A && git commit && git push`。
+
+**顶部返回条**：`textbook-lens/index.html` 的 `<body>` 第一行插入了一段固定定位的
+`div[data-easy-back]`，左上是 `< 返回 Easy.dev`（指向 `../index.html`），右上显示
+`TEXTBOOK LENS · ONLINE`。若想改回原样，删掉这个 div 和紧随其后的 `<div style="height:34px"></div>`
+即可（那是给原顶栏让出的高度）。
+
+所有资源都是相对路径（`./css`、`./vendor`、`./samples`），所以挂在 `/textbook-lens/` 子路径下正常。
 
 ## 主题要点
 

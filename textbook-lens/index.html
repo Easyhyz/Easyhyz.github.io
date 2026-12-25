@@ -1,0 +1,268 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>书镜 · 把关键词放回教材原文</title>
+  <meta name="description" content="上传教材 PDF 或 EPUB，输入关键词，定位到原文所在章节，并提炼相关的重点与知识点。全部在浏览器本地解析。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231F5C4A'/%3E%3Cpath d='M16 20c7-2 12-1 16 2 4-3 9-4 16-2v24c-7-2-12-1-16 2-4-3-9-4-16-2V20z' fill='none' stroke='%23F7F2E7' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M32 22v26' stroke='%23F7F2E7' stroke-width='2.2'/%3E%3Ccircle cx='43' cy='43' r='7' fill='%23F7F2E7'/%3E%3Cpath d='M48 48l5 5' stroke='%23F7F2E7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div data-easy-back="true" style="position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 14px;background:rgba(5,6,15,0.92);border-bottom:1px solid #2a3a66;font-family:Consolas,Menlo,monospace;font-size:12px;color:#93a3c9;backdrop-filter:blur(8px)">
+    <a href="../index.html" style="color:#4de3ff;text-decoration:none;font-weight:700">&lt; 返回 Easy.dev</a>
+    <span style="color:#ff2a45;letter-spacing:.14em">TEXTBOOK LENS · ONLINE</span>
+  </div>
+  <div style="height:34px"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand" aria-label="书镜 Textbook Lens">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <rect width="40" height="40" rx="11" fill="#1F5C4A"/>
+          <path d="M10 12.6c4.4-1.4 8-.8 10 1 2-1.8 5.6-2.4 10-1v16.2c-4.4-1.3-8-.7-10 1.1-2-1.8-5.6-2.4-10-1.1V12.6Z" stroke="#F8F3E8" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M20 13.6v16.6" stroke="#F8F3E8" stroke-width="1.5"/>
+          <circle cx="27.4" cy="27.2" r="4.3" fill="#F8F3E8"/>
+          <path d="m30.6 30.4 3.2 3.2" stroke="#F8F3E8" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">书镜</span>
+        <span class="brand-en">TEXTBOOK LENS</span>
+      </div>
+    </div>
+
+    <div class="doc-chip" id="docChip" hidden>
+      <span class="doc-chip-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none"><path d="M6 4.5h8.5L18.5 8v11.5H6V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4.5V8h4.5M9 12h6M9 15.2h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="doc-chip-text">
+        <span class="doc-chip-title" id="docChipTitle"></span>
+        <span class="doc-chip-meta" id="docChipMeta"></span>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="local-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="5" y="10.5" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 本地解析</span>
+      <button class="btn btn-ghost" id="btnSample" type="button" title="加载示例 PDF">示例 PDF</button>
+      <button class="btn btn-primary" id="btnUpload" type="button" aria-label="上传教材 PDF 或 EPUB">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M12 16V5m0 0L8 9m4-4 4 4M5 16.5v1.6c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4v-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        上传教材
+      </button>
+      <button class="icon-btn mobile-only" id="btnOpenSidebar" type="button" title="打开目录" aria-label="打开目录">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn mobile-only" id="btnOpenInsights" type="button" title="打开重点知识" aria-label="打开重点知识">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9l2-5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="landing" class="landing">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>LOCAL-FIRST READING · 教材精读工具</div>
+        <h1>让关键词，<br />回到它的<span class="accent">章节</span>与<span class="accent">上下文</span>。</h1>
+        <p class="hero-desc">上传一本教材 PDF 或 EPUB，输入任意关键词。书镜会定位到它所在的章节与阅读位置，标出原文，并把散落在段落里的定义、要点与提醒，整理成可跳转的知识卡片。</p>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上传教材 PDF 或 EPUB">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+              <rect x="7" y="8" width="34" height="32" rx="5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M24 31V17m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="dropzone-text">
+            <strong>把教材 PDF / EPUB 拖到这里</strong>
+            <span>或点击选择文件 · 支持文字型 PDF 与 EPUB</span>
+          </div>
+          <div class="dropzone-arrow" aria-hidden="true">→</div>
+        </div>
+
+        <div class="hero-meta">
+          <button class="text-link" id="btnSampleHero" type="button">没有文件？示例 PDF <span aria-hidden="true">↗</span></button>
+          <button class="text-link" id="btnSampleEpubHero" type="button">示例 EPUB <span aria-hidden="true">↗</span></button>
+          <span class="privacy-line"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="5" y="10.5" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 教材不会上传到任何服务器</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="paper-sheet sheet-back"></div>
+        <div class="paper-sheet sheet-mid"></div>
+        <div class="preview-card">
+          <div class="preview-top">
+            <span class="preview-dots"><i></i><i></i><i></i></span>
+            <span class="preview-label">书镜 · 检索预览</span>
+          </div>
+          <div class="preview-search">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.7"/><path d="m15.6 15.6 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>心流</span>
+            <span class="preview-go">定位</span>
+          </div>
+          <div class="preview-book">
+            <div class="preview-chapter"><span class="preview-chapter-no">第 3 章</span> 玩家体验与心流</div>
+            <div class="preview-title">3.2 心流理论</div>
+            <p class="preview-text">当挑战与能力匹配时，玩家会进入<span class="hl">心流</span>——全神贯注、忘记时间，并且享受当下。</p>
+            <div class="preview-points">
+              <div class="preview-point"><span class="badge badge-definition">定义</span><span>心流是当挑战难度与玩家能力相匹配时的一种最佳体验状态。</span></div>
+              <div class="preview-point"><span class="badge badge-point">要点</span><span>清晰的目标、即时的反馈、挑战与能力的平衡。</span></div>
+            </div>
+            <div class="preview-result">
+              <span class="locate-pin"></span> 定位到 <b>第 3 章 · 第 8 页</b>
+              <span class="preview-count">命中 12 处</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-row" aria-label="产品功能">
+      <article class="feature">
+        <div class="feature-index">01</div>
+        <div class="feature-body">
+          <h3>章节级定位</h3>
+          <p>自动识别“第 X 章、1.2、Chapter”等标题，生成可展开的目录；检索命中按章节聚合，直接跳到原文页码与对应段落。</p>
+        </div>
+        <div class="feature-line"></div>
+      </article>
+      <article class="feature">
+        <div class="feature-index">02</div>
+        <div class="feature-body">
+          <h3>原文精确高亮</h3>
+          <p>在还原的教材版面上标出每一处关键词，支持逐条跳转；EPUB 则以可重排文字阅读，读得更轻，查得更准。</p>
+        </div>
+        <div class="feature-line"></div>
+      </article>
+      <article class="feature">
+        <div class="feature-index">03</div>
+        <div class="feature-body">
+          <h3>重点知识提炼</h3>
+          <p>从所在章节中识别定义、公式、方法、易错提醒与结论，整理成带页码出处的知识卡片，一键回到原句。</p>
+        </div>
+        <div class="feature-line"></div>
+      </article>
+    </section>
+
+    <div class="landing-foot">
+      <span>书镜 Textbook Lens · 把教材读薄，把原文读准</span>
+      <span>扫描版 PDF 暂不支持 OCR；EPUB 以文字内容阅读 · 所有解析在本机浏览器完成</span>
+    </div>
+  </main>
+
+  <main id="workspace" class="workspace" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="教材目录与检索结果">
+      <div class="side-doc">
+        <div class="side-kicker">CURRENT TEXTBOOK</div>
+        <h2 id="sideTitle"></h2>
+        <div class="side-meta" id="sideMeta"></div>
+      </div>
+      <div class="side-tabs" role="tablist">
+        <button class="side-tab active" id="tabOutline" data-tab="outline" role="tab" aria-selected="true" type="button">目录</button>
+        <button class="side-tab" id="tabResults" data-tab="results" role="tab" aria-selected="false" type="button">检索结果 <span class="tab-badge" id="tabResultCount">0</span></button>
+        <button class="icon-btn side-close" id="btnCloseSidebar" type="button" aria-label="关闭目录">×</button>
+      </div>
+      <div class="side-panel" id="outlinePanel"></div>
+      <div class="side-panel" id="resultsPanel" hidden></div>
+      <div class="side-foot">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="5" y="10.5" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        文件只在当前浏览器解析
+      </div>
+    </aside>
+
+    <section class="center">
+      <div class="search-panel">
+        <form class="search-form" id="searchForm" autocomplete="off">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.7"/><path d="m15.8 15.8 4.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </span>
+          <input id="searchInput" type="search" placeholder="输入关键词，定位到原文所在章节…" aria-label="输入关键词" spellcheck="false" />
+          <button class="search-clear" id="searchClear" type="button" title="清空检索" aria-label="清空检索" hidden>×</button>
+          <button class="btn btn-primary btn-search" type="submit">定位</button>
+        </form>
+        <div class="search-sub" id="searchSub">
+          <div class="suggestions" id="suggestions"></div>
+          <div class="search-hint" id="searchHint">支持中文或英文关键词；多个词用空格分隔，如“心流 反馈”。</div>
+        </div>
+        <div class="result-bar" id="resultBar" hidden>
+          <div class="locate-line">
+            <span class="locate-dot"></span>
+            <span id="locateText"></span>
+          </div>
+          <div class="result-nav" id="resultNav">
+            <span id="hitCounter"></span>
+            <button class="mini-btn" id="btnPrevHit" type="button" title="上一处 (↑)" aria-label="上一处">↑</button>
+            <button class="mini-btn" id="btnNextHit" type="button" title="下一处 (↓)" aria-label="下一处">↓</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer-card">
+        <div class="viewer-toolbar">
+          <div class="reader-crumb" id="readerCrumb"></div>
+          <div class="viewer-actions">
+            <div class="page-nav" aria-label="翻页">
+              <button class="mini-btn" id="btnPrevPage" type="button" title="上一页 (←)" aria-label="上一页">‹</button>
+              <span class="page-indicator" id="pageIndicator">1 / 1</span>
+              <button class="mini-btn" id="btnNextPage" type="button" title="下一页 (→)" aria-label="下一页">›</button>
+            </div>
+            <div class="zoom-nav" id="zoomNav" aria-label="缩放">
+              <button class="mini-btn" id="btnZoomOut" type="button" title="缩小" aria-label="缩小">−</button>
+              <span class="zoom-indicator" id="zoomIndicator">100%</span>
+              <button class="mini-btn" id="btnZoomIn" type="button" title="放大" aria-label="放大">+</button>
+              <button class="fit-btn" id="btnFit" type="button" title="适应宽度">适应宽度</button>
+            </div>
+          </div>
+        </div>
+        <div class="viewer-scroll" id="viewerScroll">
+          <div class="viewer-loading" id="viewerLoading">正在呈现页面…</div>
+          <div class="pdf-page" id="pdfPage" hidden>
+            <canvas id="pdfCanvas"></canvas>
+            <div class="highlight-layer" id="highlightLayer"></div>
+          </div>
+          <article class="epub-page" id="epubPage" hidden aria-label="EPUB 正文"></article>
+        </div>
+        <div class="viewer-status" id="viewerStatus"></div>
+      </div>
+    </section>
+
+    <aside class="insights" id="insightsPanel" aria-label="重点与知识点">
+      <div class="insights-head">
+        <div class="insights-title-row">
+          <h2>重点知识</h2>
+          <button class="icon-btn" id="btnCopyPoints" type="button" title="复制知识点" aria-label="复制知识点">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M16 8V6.8c0-.5-.4-.8-.8-.8H6.8c-.4 0-.8.3-.8.8v8.4c0 .4.4.8.8.8H8" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button class="icon-btn mobile-only" id="btnCloseInsights" type="button" aria-label="关闭重点知识">×</button>
+        </div>
+        <div class="insights-context" id="insightsContext"></div>
+      </div>
+      <div class="insights-body" id="knowledgeList"></div>
+      <div class="insights-foot">由原文句式与段落规则自动提炼，建议点击“原文”核对。</div>
+    </aside>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="loading-card" role="status" aria-live="polite">
+      <div class="loading-glyph" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+          <rect x="8" y="10" width="48" height="44" rx="7" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M32 46V18m0 0-9 9m9-9 9 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="loading-title" id="loadingTitle">正在读懂这本教材…</div>
+      <div class="loading-file" id="loadingFile"></div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="loading-detail" id="loadingDetail">准备解析</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="fileInput" accept="application/pdf,.pdf,application/epub+zip,.epub" hidden />
+
+  <script src="./vendor/pdfjs/pdf.min.js"></script>
+  <script src="./vendor/jszip/jszip.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
