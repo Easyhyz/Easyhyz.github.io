@@ -1786,7 +1786,7 @@ function handleFile(file) {
       } catch (error) {
         console.warn("[library] 保存失败", error);
       }
-      await openBookBuffer(
+      const ok = await openBookBuffer(
         buffer,
         file.name,
         file.size,
@@ -1798,6 +1798,9 @@ function handleFile(file) {
           savedToLibrary: saved,
         }
       );
+      if (!ok && saved && !previous) {
+        await deleteBook(bookId).catch(() => {});
+      }
     } catch (error) {
       hideLoading();
       showToast(error?.message || "读取教材失败，请重试", true, 5200);
