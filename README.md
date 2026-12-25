@@ -37,6 +37,9 @@ Easyhyz.github.io/
 ├── textbook-lens/        # 书镜（子项目，独立页面，从 public/ 拷贝而来）
 │   ├── index.html
 │   ├── css/ js/ samples/ vendor/
+├── genshin-chronicle/    # 提瓦特编年史（公开静态版，Vue 构建产物）
+│   ├── index.html
+│   ├── assets/ data/
 ├── tools/
 │   └── validate.py       # HTML 结构与链接校验
 ```
@@ -66,6 +69,39 @@ node scripts/sync-site.mjs --push
 （左侧 `< 返回 Easy.dev` 指向 `../index.html`，右侧 `TEXTBOOK LENS · ONLINE`）。同步不会再覆盖它，本地直接运行书镜时也不会显示。
 
 所有资源都是相对路径（`./css`、`./vendor`、`./samples`），所以挂在 `/textbook-lens/` 子路径下正常。书镜还支持本地书库：上传过的教材与上次阅读位置保存在浏览器 IndexedDB 中，首页可继续上次阅读。
+
+## 子项目：提瓦特编年史
+
+线上访问：<https://easyhyz.github.io/genshin-chronicle/>
+
+这是原神编年史知识图谱的**纯静态公开版**：星图、主控台与编年史都在浏览器里读取 JSON 快照，不需要 Python 后端。公开版不提供导入、上传、扫描与模型设置；对需要人工确认的数据所做的修订只写当前浏览器的 `localStorage`，不会修改源数据，也不会显示给其他访问者。侧栏可以「一键重置本地修订」。
+
+源项目在 `D:\code\GitHub\project\genshin_chronicle_KG\`。
+
+**重新同步（源图谱更新后）**：
+
+```powershell
+# 1) 在 KG 仓库根目录导出只读 JSON
+cd D:\code\GitHub\project\genshin_chronicle_KG
+python scripts\export_public.py
+
+# 2) 构建公开静态版（base=/genshin-chronicle/，hash 路由）
+cd web
+npm run build:static
+
+# 3) 覆盖到本站子目录（先删旧目录，避免残留旧 hash 资源）
+$dst = 'D:\code\GitHub\project\Easyhyz.github.io\genshin-chronicle'
+if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Recurse -Force }
+Copy-Item -LiteralPath 'D:\code\GitHub\project\genshin_chronicle_KG\web\dist-static' -Destination $dst -Recurse -Force
+```
+
+说明：
+
+- `index.html` 使用 `/genshin-chronicle/` 作为 base，路由是 hash 路由（`#/starmap`、`#/dashboard`、`#/timeline`）；
+- 公开数据位于 `genshin-chronicle/data/`，由 `scripts/export_public.py` 生成；
+- 公开版只注册星图 / 主控台 / 编年史三个页面，构建产物里没有导入或设置页；
+- 访问者首次保存本机修订时会记录源 revision，源数据更新后侧栏会提示重置旧修订；
+- 编辑权限只对 `candidate` / `disputed`（需要人工确认）的源数据开放。
 
 ## 主题要点
 

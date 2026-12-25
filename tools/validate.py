@@ -41,7 +41,10 @@ for f in html_files:
         url = el.get("href") or el.get("src")
         if not url or url.startswith(("http:", "https:", "mailto:", "#", "data:")):
             continue
-        target = (f.parent / url.split("#")[0].split("?")[0]).resolve()
+        clean_url = url.split("#")[0].split("?")[0]
+        # 站点根相对路径（如构建产物里的 /genshin-chronicle/assets/...）按仓库根解析。
+        base = ROOT if clean_url.startswith("/") else f.parent
+        target = (base / clean_url.lstrip("/")).resolve()
         if not target.exists():
             problems.append(f"{f.relative_to(ROOT)}: 悬空链接 {url}")
     # 3. 图片必须带 alt 属性（装饰图可留空 alt=""）
